@@ -1,0 +1,13 @@
+$font-stack: Inter, system-ui, sans-serif;
+
+:root {
+  font-family: $font-stack;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}

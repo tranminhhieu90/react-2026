@@ -1,75 +1,38 @@
-# React + TypeScript + Vite
+# React starter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + TypeScript + Vite, với Ant Design, Tailwind CSS 4, SCSS, Zustand, Axios, React Router, TanStack Query, React Hook Form và Zod.
 
-Currently, two official plugins are available:
+Xem [hướng dẫn thiết lập và cấu trúc dự án](docs/THIET-LAP-DU-AN.md) để học cách cài đặt, cấu hình và thêm tính năng.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Xem [checklist cấu hình codebase React](docs/CHECKLIST-CAU-HINH-REACT.md) để biết thứ tự triển khai, cách kiểm tra và những quyết định còn phụ thuộc sản phẩm.
 
-## React Compiler
+## Bắt đầu
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Yêu cầu Node.js 24 (xem `.nvmrc`) và npm. Nếu dùng nvm, mở terminal tại thư mục dự án rồi chạy:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+nvm use
+npm ci
+cp .env.example .env.local
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Trước khi bàn giao thay đổi, chạy `npm run build` và `npm run lint`. TypeScript bật `strict` cho cả app và cấu hình Vite.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Cấu trúc
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `src/main.tsx`: entry point, import stylesheet và render app.
+- `src/app/`: provider, layout chung và `router/` chứa các nhóm route.
+- `src/pages/`: các trang cấp route không thuộc feature riêng.
+- `src/features/`: component, store và logic theo tính năng; ví dụ `counter/` và `form-demo/` (form được tải theo route).
+- `src/lib/`: Axios instance và TanStack Query client dùng chung.
+- `src/styles/`: Tailwind directives và SCSS toàn ứng dụng.
 
-```
+Chỉ các biến môi trường bắt đầu bằng `VITE_` được đưa vào trình duyệt; không đặt secret vào đây. Nếu dùng `/api`, cần cấu hình proxy Vite hoặc backend cùng origin.
+
+## Khi cần mở rộng
+
+- Kiểm thử: thêm Vitest và Testing Library khi bắt đầu viết test.
+- Đa ngôn ngữ: thêm i18next khi có yêu cầu chuyển ngôn ngữ.
+
+Không cần cài sẵn các gói này trước khi có tính năng tương ứng.
