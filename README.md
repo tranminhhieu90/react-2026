@@ -6,6 +6,8 @@ Xem [hướng dẫn thiết lập và cấu trúc dự án](docs/THIET-LAP-DU-AN
 
 Xem [checklist cấu hình codebase React](docs/CHECKLIST-CAU-HINH-REACT.md) để biết thứ tự triển khai, cách kiểm tra và những quyết định còn phụ thuộc sản phẩm.
 
+Xem [đặc tả đăng ký, đăng nhập và quản lý users](docs/features/AUTH-ADMIN-USERS.md) để đối chiếu API contract với backend NestJS.
+
 ## Bắt đầu
 
 Yêu cầu Node.js 24 (xem `.nvmrc`) và npm. Nếu dùng nvm, mở terminal tại thư mục dự án rồi chạy:
@@ -28,7 +30,7 @@ Trước khi bàn giao thay đổi, chạy `npm run build` và `npm run lint`. T
 - `src/lib/`: Axios instance và TanStack Query client dùng chung.
 - `src/styles/`: Tailwind directives và SCSS toàn ứng dụng.
 
-Chỉ các biến môi trường bắt đầu bằng `VITE_` được đưa vào trình duyệt; không đặt secret vào đây. Nếu dùng `/api`, cần cấu hình proxy Vite hoặc backend cùng origin.
+Chỉ các biến môi trường bắt đầu bằng `VITE_` được đưa vào trình duyệt; không đặt secret vào đây. Vite proxy `/api` sang backend `http://localhost:3001` và bỏ tiền tố `/api`. Chạy backend trước khi thử `/register`, `/login` hoặc `/admin/users`; backend phải triển khai refresh cookie, `/auth/me` và quyền admin theo đặc tả. Access token chỉ giữ trong bộ nhớ, không lưu vào localStorage.
 
 ## Khi cần mở rộng
 

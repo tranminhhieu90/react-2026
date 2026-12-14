@@ -152,13 +152,13 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Sau này có thể gọi `api.get('/users')`, `api.post('/users', data)` trong module xử lý API của từng tính năng. **Hiện tại app chưa thực hiện request nào** và chưa cấu hình token, interceptor, xử lý lỗi chung hay proxy. Nếu `VITE_API_BASE_URL=/api`, backend phải cùng origin hoặc bạn cần cấu hình Vite proxy. Nếu API ở domain khác, đặt URL đầy đủ và cấu hình CORS ở backend.
+`src/features/auth/authApi.ts` và `src/features/users/usersApi.ts` chứa các request theo tính năng. `vite.config.ts` proxy `/api` tới backend cổng 3001 và bỏ tiền tố `/api`; `src/features/auth/setupAuthInterceptors.ts` gắn access token trong bộ nhớ và làm mới phiên khi request được bảo vệ trả 401. Backend cần triển khai đúng [contract auth/users](features/AUTH-ADMIN-USERS.md) để các request hoạt động.
 
 Biến bắt đầu bằng `VITE_` được đóng gói vào mã chạy trên trình duyệt. Không đặt API key bí mật, mật khẩu hoặc private token trong `.env.local` phía frontend.
 
 ## 8. Thêm điều hướng với React Router
 
-`src/app/router/router.tsx` tạo **một** `createBrowserRouter`, ghép route công khai từ `publicRoutes.tsx` với route 404. `src/app/App.tsx` là layout chung, render trang con bằng `Outlet`. Form mẫu được tải khi mở route bằng `lazy` và `Suspense` ở `src/features/form-demo/FormDemoRoute.tsx`.
+`src/app/router/router.tsx` tạo **một** `createBrowserRouter`, ghép route công khai, route admin và 404. `src/app/App.tsx` là layout chung, render trang con bằng `Outlet`. Form mẫu được tải bằng `lazy` và `Suspense` ở `src/features/form-demo/FormDemoRoute.tsx`.
 
 ```tsx
 // src/app/App.tsx hiển thị route con trong layout
@@ -175,14 +175,14 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <App />,
-    children: [...publicRoutes, { path: '*', element: <NotFoundPage /> }],
+    children: [...publicRoutes, ...privateRoutes, { path: '*', element: <NotFoundPage /> }],
   },
 ])
 ```
 
-Các đoạn trên lược bớt import và JSX xung quanh; xem ba file tương ứng để có mã đầy đủ. `src/main.tsx` render một `<RouterProvider router={router} />` bên trong `AppProviders`.
+Các đoạn trên lược bớt import, route auth/admin và JSX xung quanh; xem các file trong `src/app/router/` để có mã đầy đủ. `src/main.tsx` render một `<RouterProvider router={router} />` bên trong `AppProviders`.
 
-Khi thêm trang công khai, thêm một `RouteObject` vào `publicRoutes.tsx`; không tạo thêm `RouterProvider`. Khi có contract auth từ backend, thêm `privateRoutes.tsx` và guard xử lý trạng thái đang tải, chưa đăng nhập và quyền truy cập; ghép vào `children` trước route 404. Backend vẫn phải kiểm tra quyền ở API. Dùng `Link` để chuyển trang không tải lại ứng dụng. Khi triển khai browser routing, máy chủ cần trả `index.html` cho các đường dẫn frontend (SPA fallback).
+Route `/login`, `/register` nằm trong `publicRoutes.tsx`; `/admin/users` nằm trong `privateRoutes.tsx` và đi qua `RequireAdmin`. Chỉ có một `RouterProvider`; guard FE chỉ phục vụ UX, backend vẫn phải kiểm tra quyền ở API. Khi thêm route mới, ghép nhóm tương ứng trước route 404. Dùng `Link` để chuyển trang không tải lại ứng dụng. Khi triển khai browser routing, máy chủ cần trả `index.html` cho các đường dẫn frontend (SPA fallback).
 
 ## 9. Thêm TanStack Query cho dữ liệu server
 
@@ -210,7 +210,7 @@ const usersQuery = useQuery({
 })
 ```
 
-Đoạn ví dụ cần import `useQuery`, `api` và khai báo kiểu `User` khi triển khai. **Hiện chưa có request thật**, nên chưa gắn `useQuery` vào màn hình mẫu. TanStack Query quản lý dữ liệu lấy từ server; Zustand giữ state phía client như trạng thái giao diện.
+Đoạn ví dụ trên chỉ minh họa cú pháp. `src/features/users/UsersPage.tsx` hiện dùng `useQuery` với API phân trang thật theo contract; cần backend tương ứng để chạy tích hợp. TanStack Query quản lý dữ liệu server; Zustand giữ state phía client như trạng thái giao diện và auth trong bộ nhớ.
 
 ## 10. Kết hợp React Hook Form, Zod và Ant Design
 
@@ -256,13 +256,17 @@ react-2026/
 │   │   ├── AppProviders.tsx     # Ant Design và TanStack Query
 │   │   └── router/
 │   │       ├── router.tsx       # Router gốc và trang 404
-│   │       └── publicRoutes.tsx # Route công khai
+│   │       ├── publicRoutes.tsx # Route công khai
+│   │       └── privateRoutes.tsx # Route admin
 │   ├── pages/                   # HomePage và NotFoundPage
 │   ├── features/
+│   │   ├── auth/                # Phiên, form và guard auth
 │   │   ├── counter/             # UI và Zustand store mẫu
-│   │   └── form-demo/           # Form RHF/Zod và route lazy
+│   │   ├── form-demo/           # Form RHF/Zod và route lazy
+│   │   └── users/               # Bảng, form và API users
 │   ├── lib/
 │   │   ├── api.ts               # Axios instance dùng chung
+│   │   ├── apiError.ts          # Thông báo lỗi API
 │   │   └── queryClient.ts       # Cấu hình dữ liệu server
 │   ├── styles/
 │   │   ├── global.scss          # Style toàn ứng dụng
@@ -275,19 +279,17 @@ react-2026/
 
 `src/app/` chứa khởi tạo, layout và router; `src/pages/` ghép giao diện cấp trang; `src/features/<ten>/` chứa logic và UI theo nghiệp vụ; `src/lib/` chứa hạ tầng dùng chung, **không** chứa endpoint riêng của từng feature. Luồng phụ thuộc nên đi từ `app`/`pages` đến `features`, rồi từ `features` đến `lib`, không import ngược từ feature lên page/app. `src/assets/` và `public/` vẫn còn asset mẫu của Vite; thay khi có nhận diện sản phẩm.
 
-Ví dụ thêm tính năng `users` khi backend có endpoint thật:
+Tính năng `users` hiện có:
 
 ```text
 src/features/users/
-├── UsersPage.tsx   # Màn hình tính năng
+├── UsersPage.tsx   # Bảng và TanStack Query/mutation
 ├── usersApi.ts     # Hàm gọi /users bằng src/lib/api.ts
-├── useUsers.ts     # useQuery/useMutation và query key
-├── userSchema.ts   # Schema Zod khi cần form/kiểm tra dữ liệu
-└── UserForm.tsx    # React Hook Form + Ant Design
+└── UserForm.tsx    # React Hook Form + schema ở features/auth/
 ```
 
 1. Đặt API, kiểu dữ liệu, hook và form cạnh nhau theo tính năng; giữ dữ liệu server trong TanStack Query, state UI dùng chung trong Zustand.
-2. Thêm route vào `publicRoutes.tsx` nếu công khai. Chỉ tạo `privateRoutes.tsx`/guard khi đã rõ cơ chế auth, cookie/token và quyền từ backend.
+2. Thêm route vào `publicRoutes.tsx` nếu công khai, hoặc vào `privateRoutes.tsx` nếu cần guard; quyền thật vẫn phải được backend kiểm tra.
 3. Đặt SCSS riêng cạnh component, scope selector để không ảnh hưởng Ant Design. Đặt test cạnh mã được kiểm tra khi bắt đầu có test suite.
 4. Chỉ tách `components/`, `hooks/`, `layouts/`, `shared/` hay alias import khi thực sự có nhiều mã dùng chung hoặc đường dẫn khó đọc; nếu dùng alias, cấu hình đồng thời TypeScript và Vite.
 
@@ -298,4 +300,4 @@ src/features/users/
 | Kiểm thử component và logic | `vitest`, `@testing-library/react`, `jsdom` | Chưa có tính năng hoặc test suite để kiểm thử |
 | Nhiều ngôn ngữ | `i18next`, `react-i18next` | Hiện ứng dụng chỉ dùng tiếng Việt |
 
-Tương tự, chỉ thêm `auth/`, `layouts/`, `shared/components/` hoặc `config/` khi đã có yêu cầu thật. Hiện chưa có backend, auth, API request hay test suite; không tạo module giả hoặc thư mục rỗng. Thêm thư viện khi tính năng cụ thể xuất hiện để giữ codebase dễ hiểu.
+Tương tự, chỉ thêm `layouts/`, `shared/components/` hoặc `config/` khi đã có yêu cầu thật. FE đã có auth/users theo contract nhưng chưa kiểm thử tích hợp với backend và chưa có test suite. Không tạo module giả hoặc thư mục rỗng.

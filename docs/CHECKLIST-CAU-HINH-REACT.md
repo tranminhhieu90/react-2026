@@ -9,7 +9,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 3. Xác định loại dữ liệu: state chỉ trong component, state dùng chung phía client, dữ liệu lấy từ server. Mỗi loại có cách quản lý khác nhau.
 4. Đặt tiêu chí hoàn thành tối thiểu: chạy local, build, lint, các luồng chính hoạt động và có hướng dẫn môi trường.
 
-**Dự án này:** đang là SPA Vite. Chưa có đặc tả backend, xác thực hay môi trường triển khai; những phần đó phải quyết định theo sản phẩm.
+**Dự án này:** là SPA Vite. Đã có [đặc tả auth/users](features/AUTH-ADMIN-USERS.md) và FE tương ứng; vẫn cần backend triển khai đúng contract và quyết định môi trường production.
 
 ## 1. Runtime, package manager và scripts
 
@@ -37,7 +37,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 3. Chỉ đưa mã vào `shared/` khi đã có ít nhất hai nơi dùng thật; tránh một thư mục “utils” quá lớn.
 4. Tách giao diện mẫu khỏi logic sản phẩm, xóa demo khi bắt đầu làm chức năng thật.
 
-**Đã có:** `src/app/`, `src/pages/`, `src/lib/`, `src/features/counter/`, `src/features/form-demo/`. Counter và form hiện chỉ là ví dụ học cách kết nối thư viện. Xem [cấu trúc thư mục](THIET-LAP-DU-AN.md#12-cấu-trúc-thư-mục-và-cách-mở-rộng).
+**Đã có:** `src/app/`, `src/pages/`, `src/lib/`, `src/features/counter/`, `src/features/form-demo/`, `src/features/auth/`, `src/features/users/`. Counter và form demo chỉ là ví dụ học cách kết nối thư viện. Xem [cấu trúc thư mục](THIET-LAP-DU-AN.md#12-cấu-trúc-thư-mục-và-cách-mở-rộng).
 
 ## 4. UI, CSS và theme
 
@@ -57,7 +57,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 4. Không đưa mật khẩu, API key bí mật hoặc private token vào biến `VITE_`; chúng có thể đọc được trong bundle.
 5. Xác định cách frontend tới backend: cùng origin, Vite proxy khi phát triển, hoặc URL khác origin với CORS do backend cấu hình.
 
-**Đã có:** `.env.example` với `VITE_API_BASE_URL=/api`; Axios dùng biến này. Chưa có backend/proxy thật.
+**Đã có:** `.env.example` với `VITE_API_BASE_URL=/api`; Vite proxy `/api` tới backend local cổng 3001 và bỏ tiền tố `/api`. Chưa kiểm thử kết nối tích hợp.
 
 ## 6. Điều hướng và phân quyền trang
 
@@ -67,7 +67,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 4. Cấu hình server production trả `index.html` cho URL frontend khi dùng BrowserRouter (SPA fallback).
 5. Với trang nặng, dùng lazy loading theo route và kiểm tra fallback/loading.
 
-**Đã có:** một router gốc trong `src/app/router/router.tsx`, nhóm route công khai trong `publicRoutes.tsx`, route `/`, `/form-demo`, 404; form demo tải theo nhu cầu. Chưa có auth hoặc protected route vì chưa có contract đăng nhập.
+**Đã có:** một router gốc, `publicRoutes.tsx` cho `/`, `/form-demo`, `/login`, `/register`; `privateRoutes.tsx` và `RequireAdmin` cho `/admin/users`; route 404. Guard FE cần backend kiểm tra quyền thật.
 
 ## 7. State phía client và dữ liệu từ server
 
@@ -77,7 +77,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 4. Không sao chép dữ liệu query sang Zustand nếu không có lý do rõ ràng; hai bản dữ liệu dễ lệch nhau.
 5. Chọn `staleTime`, `retry` theo từng API; dữ liệu nhạy thời gian có thể cần cấu hình khác mặc định.
 
-**Đã có:** counter store minh họa Zustand; `QueryClient` có `staleTime` 60 giây và `retry: 1`. Chưa có query thật vì chưa có endpoint.
+**Đã có:** counter store và auth state trong bộ nhớ bằng Zustand; `QueryClient` có `staleTime` 60 giây và `retry: 1`; `UsersPage` dùng query/mutation theo contract BE.
 
 ## 8. HTTP client và contract API
 
@@ -87,7 +87,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 4. Nếu cần auth, thêm interceptor/refresh token sau khi biết cơ chế backend; tránh tự đặt token vào localStorage theo thói quen. Quyết định cookie, CSRF và refresh flow cùng backend.
 5. Nếu API trả dữ liệu không đáng tin hoặc thay đổi thường xuyên, cân nhắc validate response ở ranh giới API bằng schema.
 
-**Đã có:** `src/lib/api.ts` chứa Axios instance, base URL và timeout 10 giây. Chưa có API thật, interceptor hoặc xử lý lỗi chung.
+**Đã có:** Axios instance với base URL/timeout 10 giây, auth interceptor refresh một lần, module API auth/users và thông báo lỗi theo code. Cần xác nhận response thực tế của BE khớp contract.
 
 ## 9. Form và validation
 
@@ -97,7 +97,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 4. Mỗi form chỉ có **một nguồn quản lý state/validation**. Nếu dùng React Hook Form, có thể dùng `Form.Item` để bố cục/hiển thị lỗi nhưng không để Ant Design `Form` quản lý form song song.
 5. Kiểm tra cả tình huống hợp lệ, không hợp lệ, đang gửi, lỗi server và gửi lặp.
 
-**Đã có:** `src/features/form-demo/ExampleForm.tsx` minh họa hai trường với React Hook Form + Zod + Ant Design; chỉ hiển thị kết quả tại chỗ, chưa gửi API.
+**Đã có:** form demo và form đăng ký/đăng nhập/tạo/sửa user dùng React Hook Form + Zod + Ant Design; các form thật gửi API theo contract.
 
 ## 10. Chất lượng mã và kiểm thử
 
@@ -127,7 +127,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 4. Ghi vào README cách chạy local, biến môi trường, scripts, cấu trúc, quy trình deploy và lỗi thường gặp.
 5. Có kế hoạch rollback khi bản deploy lỗi; theo dõi lỗi sau phát hành.
 
-**Đã có:** README hướng dẫn local và `npm run build`. Chưa có hosting, CI/CD hay backend nên chưa thể chốt proxy, fallback production và auth.
+**Đã có:** README hướng dẫn local, Vite proxy cho backend cổng 3001 và đặc tả auth/users. Chưa có hosting, CI/CD hay reverse proxy production; cần kiểm thử tích hợp FE–BE.
 
 ## Thứ tự ưu tiên cho dự án này
 
