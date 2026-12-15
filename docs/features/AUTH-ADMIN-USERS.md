@@ -5,7 +5,7 @@
 ## 1. Phạm vi và quyết định
 
 - Khách chưa đăng nhập có thể đăng ký tài khoản `user` và đăng nhập bằng email/mật khẩu. Đăng ký **không** tự đăng nhập; thành công chuyển tới trang đăng nhập.
-- Chỉ `admin` được vào `/admin/users` và gọi API quản lý người dùng. `user` đăng nhập thành công vào `/` (trang thường). Không cho phép người đăng ký tự chọn vai trò.
+- Chỉ `admin` được vào `/admin` và `/admin/users` và gọi API quản lý người dùng. `user` đăng nhập thành công vào `/dashboard`. Không cho phép người đăng ký tự chọn vai trò.
 - Admin xem danh sách, tìm kiếm theo `userName`, phân trang, tạo, sửa email/tên và xóa mềm người dùng. Admin mới tạo user chỉ với vai trò `user`; đổi vai trò và đặt lại mật khẩu nằm ngoài phạm vi.
 - Tài khoản admin đầu tiên được tạo bằng script/seed an toàn, lấy mật khẩu từ biến môi trường lúc chạy; không có tài khoản/mật khẩu mặc định trong repo.
 - Access token là JWT ngắn hạn, **15 phút**, trả trong JSON và chỉ giữ trong bộ nhớ FE. Refresh token là JWT **7 ngày**, lưu hash phía BE và gửi qua cookie `HttpOnly`; không trả refresh token trong JSON, không lưu token vào `localStorage`/`sessionStorage`.
@@ -18,12 +18,15 @@
 
 | Route | Quyền | Hành vi |
 | --- | --- | --- |
+| `/` | Công khai | Trang giới thiệu hệ thống; dẫn đến đăng nhập, đăng ký hoặc dashboard theo trạng thái |
 | `/register` | Khách | Form `userName`, email, mật khẩu, xác nhận mật khẩu; thành công chuyển `/login` |
-| `/login` | Khách | Form email/mật khẩu; admin chuyển `/admin/users`, user chuyển `/` |
+| `/login` | Khách | Form email/mật khẩu; admin chuyển `/admin`, user chuyển `/dashboard`, hoặc quay lại URL được bảo vệ hợp lệ đã yêu cầu |
+| `/dashboard` | User | Dashboard các tính năng dành cho tài khoản thường |
+| `/form-demo` | Đã đăng nhập | Form mẫu dùng chung cho user và admin |
+| `/admin` | Admin | Dashboard tổng quan quản trị |
 | `/admin/users` | Admin | Bảng user, tìm kiếm, phân trang, tạo/sửa/xóa |
-| `/` | Công khai | Trang thường; hiển thị đăng nhập/đăng xuất phù hợp trạng thái |
 
-Truy cập trực tiếp `/admin/users`: FE khôi phục phiên qua `/auth/refresh` một lần, hiển thị trạng thái đang kiểm tra; nếu chưa đăng nhập chuyển `/login` và giữ URL quay lại, nếu không phải admin hiển thị 403 hoặc chuyển trang không có quyền. Guard FE chỉ phục vụ UX; BE bắt buộc kiểm tra quyền. Refresh thất bại thì xóa access token trong bộ nhớ và chuyển tới đăng nhập. Không tạo vòng lặp refresh.
+Truy cập trực tiếp route được bảo vệ: FE khôi phục phiên qua `/auth/refresh` một lần, hiển thị trạng thái đang kiểm tra; nếu chưa đăng nhập chuyển `/login` và giữ URL quay lại, nếu sai vai trò hiển thị trang không có quyền. Guard FE chỉ phục vụ UX; BE bắt buộc kiểm tra quyền. Refresh thất bại thì xóa access token trong bộ nhớ và chuyển tới đăng nhập. Không tạo vòng lặp refresh.
 
 ## 3. Kết nối local và quy ước response
 

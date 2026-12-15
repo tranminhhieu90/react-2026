@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Alert, Button, Card, Input, Popconfirm, Space, Table, Typography } from 'antd'
+import { Alert, Button, Card, Input, Popconfirm, Space, Table } from 'antd'
 import type { TableProps } from 'antd'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -8,6 +8,7 @@ import { useAuthStore } from '../auth/authStore'
 import type { User } from '../auth/authTypes'
 import { UserForm } from './UserForm'
 import { usersApi } from './usersApi'
+import './UsersPage.scss'
 
 export function UsersPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -53,21 +54,51 @@ export function UsersPage() {
   ]
 
   return (
-    <Card>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <Typography.Title level={2} className="!mb-0">Quản lý người dùng</Typography.Title>
-        <Button type="primary" onClick={() => { setEditingUser(null); setFormOpen(true) }}>Thêm người dùng</Button>
+    <div className="users-page">
+      <div className="users-page__heading">
+        <div>
+          <span className="users-page__eyebrow">QUẢN TRỊ TÀI KHOẢN</span>
+          <h1>Người dùng</h1>
+          <p>Xem và quản lý tài khoản trong hệ thống.</p>
+        </div>
+        <Button type="primary" size="large" onClick={() => { setEditingUser(null); setFormOpen(true) }}>Thêm người dùng</Button>
       </div>
-      <form className="mb-4 flex max-w-md gap-2" onSubmit={(event) => { event.preventDefault(); setSearchParams({ page: '1', ...(searchInput.trim() ? { name: searchInput.trim() } : {}) }) }}>
-        <Input aria-label="Tìm theo tên người dùng" placeholder="Tìm theo tên người dùng" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} />
-        <Button htmlType="submit">Tìm</Button>
-      </form>
-      {usersQuery.isError && <Alert type="error" showIcon message={getApiErrorMessage(usersQuery.error)} action={<Button size="small" onClick={() => void usersQuery.refetch()}>Thử lại</Button>} className="mb-4" />}
-      {removeUser.isError && <Alert type="error" showIcon message={getApiErrorMessage(removeUser.error)} className="mb-4" />}
-      <div className="overflow-x-auto">
-        <Table<User> rowKey="id" columns={columns} dataSource={usersQuery.data?.data ?? []} loading={usersQuery.isPending} locale={{ emptyText: 'Chưa có người dùng' }} pagination={{ current: page, pageSize: limit, total: usersQuery.data?.meta?.total ?? 0, showSizeChanger: false, onChange: (nextPage) => setSearchParams({ page: String(nextPage), ...(name ? { name } : {}) }) }} />
-      </div>
+
+      <Card className="users-page__card">
+        <div className="users-page__card-head">
+          <div>
+            <h2>Danh sách người dùng</h2>
+            <p>Tìm kiếm, cập nhật hoặc xóa tài khoản.</p>
+          </div>
+          <form
+            className="users-page__search"
+            onSubmit={(event) => { event.preventDefault(); setSearchParams({ page: '1', ...(searchInput.trim() ? { name: searchInput.trim() } : {}) }) }}
+          >
+            <Input aria-label="Tìm theo tên người dùng" placeholder="Tìm theo tên người dùng" value={searchInput} onChange={(event) => setSearchInput(event.target.value)} />
+            <Button htmlType="submit">Tìm</Button>
+          </form>
+        </div>
+
+        {usersQuery.isError && <Alert type="error" showIcon message={getApiErrorMessage(usersQuery.error)} action={<Button size="small" onClick={() => void usersQuery.refetch()}>Thử lại</Button>} className="users-page__alert" />}
+        {removeUser.isError && <Alert type="error" showIcon message={getApiErrorMessage(removeUser.error)} className="users-page__alert" />}
+        <Table<User>
+          rowKey="id"
+          columns={columns}
+          dataSource={usersQuery.data?.data ?? []}
+          loading={usersQuery.isPending}
+          locale={{ emptyText: 'Chưa có người dùng' }}
+          scroll={{ x: 700 }}
+          pagination={{
+            current: page,
+            pageSize: limit,
+            total: usersQuery.data?.meta?.total ?? 0,
+            showSizeChanger: false,
+            onChange: (nextPage) => setSearchParams({ page: String(nextPage), ...(name ? { name } : {}) }),
+          }}
+        />
+      </Card>
+
       {formOpen && <UserForm open={formOpen} user={editingUser} onClose={() => setFormOpen(false)} onSaved={() => void queryClient.invalidateQueries({ queryKey: ['users'] })} />}
-    </Card>
+    </div>
   )
 }

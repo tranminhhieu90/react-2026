@@ -8,6 +8,7 @@ import type { CreateUserValues } from '../auth/authSchemas'
 import type { User } from '../auth/authTypes'
 import { getApiErrorMessage } from '../../lib/apiError'
 import { usersApi } from './usersApi'
+import './UserForm.scss'
 
 type UserFormProps = {
   open: boolean
@@ -44,17 +45,19 @@ export function UserForm({ open, user, onClose, onSaved }: UserFormProps) {
   })
 
   return (
-    <Modal title={user ? 'Sửa người dùng' : 'Thêm người dùng'} open={open} onCancel={onClose} onOk={() => void onSubmit()} okText={user ? 'Lưu' : 'Tạo'} okButtonProps={{ loading: isSubmitting }} cancelButtonProps={{ disabled: isSubmitting }} closable={!isSubmitting} maskClosable={!isSubmitting}>
+    <Modal title={user ? 'Sửa người dùng' : 'Thêm người dùng'} className="users-form-modal" width={700} open={open} onCancel={onClose} onOk={() => void onSubmit()} okText={user ? 'Lưu' : 'Tạo'} okButtonProps={{ loading: isSubmitting }} cancelButtonProps={{ disabled: isSubmitting }} closable={!isSubmitting} maskClosable={!isSubmitting}>
       {serverError && <Alert type="error" showIcon message={serverError} className="mb-4" />}
       <form onSubmit={onSubmit} noValidate>
-        <Form.Item label="Tên người dùng" layout="vertical" validateStatus={errors.userName ? 'error' : undefined} help={errors.userName?.message}>
-          <Controller name="userName" control={control} render={({ field }) => <Input {...field} autoComplete="username" />} />
-        </Form.Item>
-        <Form.Item label="Email" layout="vertical" validateStatus={errors.email ? 'error' : undefined} help={errors.email?.message}>
-          <Controller name="email" control={control} render={({ field }) => <Input {...field} autoComplete="email" />} />
-        </Form.Item>
-        {!user && <Form.Item label="Mật khẩu" layout="vertical" validateStatus={errors.password ? 'error' : undefined} help={errors.password?.message}>
-          <Controller name="password" control={control} render={({ field }) => <Input.Password {...field} autoComplete="new-password" />} />
+        <div className="users-form-modal__grid">
+          <Form.Item label="Tên người dùng" htmlFor="user-form-username" layout="vertical" validateStatus={errors.userName ? 'error' : undefined} help={errors.userName?.message}>
+            <Controller name="userName" control={control} render={({ field }) => <Input {...field} id="user-form-username" size="large" autoComplete="username" placeholder="Nhập tên người dùng" />} />
+          </Form.Item>
+          <Form.Item label="Email" htmlFor="user-form-email" layout="vertical" validateStatus={errors.email ? 'error' : undefined} help={errors.email?.message}>
+            <Controller name="email" control={control} render={({ field }) => <Input {...field} id="user-form-email" type="email" size="large" autoComplete="email" placeholder="ban@example.com" />} />
+          </Form.Item>
+        </div>
+        {!user && <Form.Item label="Mật khẩu" htmlFor="user-form-password" layout="vertical" validateStatus={errors.password ? 'error' : undefined} help={errors.password?.message}>
+          <Controller name="password" control={control} render={({ field }) => <Input.Password {...field} id="user-form-password" size="large" autoComplete="new-password" placeholder="Nhập mật khẩu" />} />
         </Form.Item>}
       </form>
     </Modal>

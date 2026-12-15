@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { z } from 'zod'
+import { getDashboardPath } from '../auth/authRoutes'
+import { useAuthStore } from '../auth/authStore'
 
 const exampleFormSchema = z.object({
   name: z.string().min(2, 'Tên cần ít nhất 2 ký tự'),
@@ -14,6 +16,7 @@ type ExampleFormValues = z.infer<typeof exampleFormSchema>
 
 export default function ExampleForm() {
   const [submittedName, setSubmittedName] = useState('')
+  const user = useAuthStore((state) => state.user)
   const {
     control,
     handleSubmit,
@@ -69,7 +72,7 @@ export default function ExampleForm() {
         </Typography.Paragraph>
       )}
       <div className="mt-4">
-        <Link to="/">Về trang chủ</Link>
+        <Link to={getDashboardPath(user?.role ?? 'user')}>Về dashboard</Link>
       </div>
     </Card>
   )

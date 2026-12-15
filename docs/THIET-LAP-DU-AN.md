@@ -158,7 +158,7 @@ Biến bắt đầu bằng `VITE_` được đóng gói vào mã chạy trên tr
 
 ## 8. Thêm điều hướng với React Router
 
-`src/app/router/router.tsx` tạo **một** `createBrowserRouter`, ghép route công khai, route admin và 404. `src/app/App.tsx` là layout chung, render trang con bằng `Outlet`. Form mẫu được tải bằng `lazy` và `Suspense` ở `src/features/form-demo/FormDemoRoute.tsx`.
+`src/app/router/router.tsx` tạo **một** `createBrowserRouter`, ghép route công khai, route cần đăng nhập, route theo vai trò và 404. `src/app/App.tsx` là layout chung, render trang con bằng `Outlet`. Form mẫu được tải bằng `lazy` và `Suspense` ở `src/features/form-demo/FormDemoRoute.tsx`.
 
 ```tsx
 // src/app/App.tsx hiển thị route con trong layout
@@ -167,7 +167,7 @@ Biến bắt đầu bằng `VITE_` được đóng gói vào mã chạy trên tr
 // src/app/router/publicRoutes.tsx khai báo route công khai
 export const publicRoutes: RouteObject[] = [
   { index: true, element: <HomePage /> },
-  { path: 'form-demo', element: <FormDemoRoute /> },
+  { element: <GuestOnly />, children: [/* /login, /register */] },
 ]
 
 // src/app/router/router.tsx ghép các nhóm route
@@ -180,9 +180,9 @@ export const router = createBrowserRouter([
 ])
 ```
 
-Các đoạn trên lược bớt import, route auth/admin và JSX xung quanh; xem các file trong `src/app/router/` để có mã đầy đủ. `src/main.tsx` render một `<RouterProvider router={router} />` bên trong `AppProviders`.
+Các đoạn trên lược bớt import, route con và JSX xung quanh; xem các file trong `src/app/router/` để có mã đầy đủ. `src/main.tsx` render một `<RouterProvider router={router} />` bên trong `AppProviders`.
 
-Route `/login`, `/register` nằm trong `publicRoutes.tsx`; `/admin/users` nằm trong `privateRoutes.tsx` và đi qua `RequireAdmin`. Chỉ có một `RouterProvider`; guard FE chỉ phục vụ UX, backend vẫn phải kiểm tra quyền ở API. Khi thêm route mới, ghép nhóm tương ứng trước route 404. Dùng `Link` để chuyển trang không tải lại ứng dụng. Khi triển khai browser routing, máy chủ cần trả `index.html` cho các đường dẫn frontend (SPA fallback).
+Route `/login`, `/register` nằm trong `publicRoutes.tsx` và qua `GuestOnly`. Route `/form-demo` cần đăng nhập qua `RequireAuth`; `/dashboard` cần role `user`; `/admin` và `/admin/users` cần role `admin` qua `RequireRole`. Chỉ có một `RouterProvider`; guard FE chỉ phục vụ UX, backend vẫn phải kiểm tra quyền ở API. Khi thêm route mới, ghép nhóm tương ứng trước route 404. Dùng `Link` để chuyển trang không tải lại ứng dụng. Khi triển khai browser routing, máy chủ cần trả `index.html` cho các đường dẫn frontend (SPA fallback).
 
 ## 9. Thêm TanStack Query cho dữ liệu server
 
@@ -240,7 +240,7 @@ npm run lint
 npm run build
 ```
 
-Mở địa chỉ Vite in trên terminal. Màn hình chính dùng Ant Design cho các nút và card, Tailwind cho bố cục, Zustand để tăng/đặt lại bộ đếm. Mở `/form-demo` để thử validation; thử một URL không tồn tại để xem trang 404. Build hiện cảnh báo bundle JavaScript lớn hơn 500 kB do UI library; các route lớn có thể tải theo nhu cầu như form mẫu.
+Mở địa chỉ Vite in trên terminal. Trang `/` giới thiệu hệ thống công khai. Đăng nhập để vào `/dashboard` (user) hoặc `/admin` (admin). Mở `/form-demo` sau khi đăng nhập để thử validation; thử một URL không tồn tại để xem trang 404. Build hiện cảnh báo bundle JavaScript lớn hơn 500 kB do UI library; các route lớn có thể tải theo nhu cầu như form mẫu.
 
 ## 12. Cấu trúc thư mục và cách mở rộng
 

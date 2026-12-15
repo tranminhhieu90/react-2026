@@ -1,0 +1,193 @@
+.admin-dashboard {
+  display: grid;
+  gap: 24px;
+}
+
+.admin-dashboard__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admin-dashboard__eyebrow,
+.admin-dashboard__label {
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.admin-dashboard__heading h1 {
+  margin: 8px 0 4px;
+  color: #111827;
+  font-size: clamp(28px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.admin-dashboard__heading p,
+.admin-dashboard__stat p,
+.admin-dashboard__section-head p {
+  margin: 0;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.admin-dashboard__manage {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-dashboard__manage:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.admin-dashboard__summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-dashboard .admin-dashboard__card.ant-card {
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  box-shadow: 0 3px 14px rgba(17, 24, 39, 0.03);
+}
+
+.admin-dashboard .admin-dashboard__card > .ant-card-body {
+  padding: 24px;
+}
+
+.admin-dashboard__total {
+  display: block;
+  margin: 14px 0 6px;
+  color: #111827;
+  font-size: 42px;
+  line-height: 1.2;
+}
+
+.admin-dashboard__account {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 15px;
+}
+
+.admin-dashboard .admin-dashboard__avatar.ant-avatar {
+  flex: none;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.admin-dashboard__account > div,
+.admin-dashboard__user-info {
+  display: grid;
+  min-width: 0;
+}
+
+.admin-dashboard__account strong,
+.admin-dashboard__user-info strong {
+  overflow: hidden;
+  color: #111827;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-dashboard__account span,
+.admin-dashboard__user-info span {
+  overflow: hidden;
+  color: #6b7280;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-dashboard__section-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-dashboard__section-head h2 {
+  margin: 0 0 3px;
+  color: #111827;
+  font-size: 18px;
+}
+
+.admin-dashboard__section-head a {
+  color: #2563eb;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-dashboard__empty {
+  padding: 28px 0;
+  color: #6b7280;
+  text-align: center;
+}
+
+.admin-dashboard__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-dashboard__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.admin-dashboard .admin-dashboard__list-avatar.ant-avatar {
+  flex: none;
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+}
+
+.admin-dashboard__user-info {
+  flex: 1;
+}
+
+.admin-dashboard__list .ant-tag {
+  flex: none;
+  margin-right: 0;
+}
+
+@media (max-width: 700px) {
+  .admin-dashboard__heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .admin-dashboard__summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-dashboard__section-head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .admin-dashboard .admin-dashboard__card > .ant-card-body {
+    padding: 18px;
+  }
+}

@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Alert, Button, Card, Form, Input, Typography } from 'antd'
+import { Alert, Button, Form, Input } from 'antd'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
 import { getApiErrorMessage } from '../../lib/apiError'
 import { authApi } from './authApi'
+import { AuthLayout } from './AuthLayout'
 import { registerSchema } from './authSchemas'
 import type { RegisterValues } from './authSchemas'
 
@@ -28,25 +29,25 @@ export function RegisterPage() {
   })
 
   return (
-    <Card className="mx-auto max-w-md">
-      <Typography.Title level={2}>Đăng ký</Typography.Title>
+    <AuthLayout eyebrow="Bắt đầu tại đây" title="Tạo tài khoản" description="Điền thông tin bên dưới để tạo tài khoản của bạn.">
       {serverError && <Alert type="error" showIcon message={serverError} className="mb-4" />}
       <form onSubmit={onSubmit} noValidate>
-        <Form.Item label="Tên người dùng" layout="vertical" validateStatus={errors.userName ? 'error' : undefined} help={errors.userName?.message}>
-          <Controller name="userName" control={control} render={({ field }) => <Input {...field} autoComplete="username" />} />
+        <Form.Item label="Tên người dùng" htmlFor="register-username" layout="vertical" validateStatus={errors.userName ? 'error' : undefined} help={errors.userName?.message}>
+          <Controller name="userName" control={control} render={({ field }) => <Input {...field} id="register-username" size="large" autoComplete="username" placeholder="Tên hiển thị của bạn" />} />
         </Form.Item>
-        <Form.Item label="Email" layout="vertical" validateStatus={errors.email ? 'error' : undefined} help={errors.email?.message}>
-          <Controller name="email" control={control} render={({ field }) => <Input {...field} autoComplete="email" />} />
+        <Form.Item label="Email" htmlFor="register-email" layout="vertical" validateStatus={errors.email ? 'error' : undefined} help={errors.email?.message}>
+          <Controller name="email" control={control} render={({ field }) => <Input {...field} id="register-email" type="email" size="large" autoComplete="email" placeholder="ban@example.com" />} />
         </Form.Item>
-        <Form.Item label="Mật khẩu" layout="vertical" validateStatus={errors.password ? 'error' : undefined} help={errors.password?.message}>
-          <Controller name="password" control={control} render={({ field }) => <Input.Password {...field} autoComplete="new-password" />} />
+        <Form.Item label="Mật khẩu" htmlFor="register-password" layout="vertical" validateStatus={errors.password ? 'error' : undefined} help={errors.password?.message}>
+          <Controller name="password" control={control} render={({ field }) => <Input.Password {...field} id="register-password" size="large" autoComplete="new-password" placeholder="Tạo mật khẩu" />} />
         </Form.Item>
-        <Form.Item label="Xác nhận mật khẩu" layout="vertical" validateStatus={errors.confirmPassword ? 'error' : undefined} help={errors.confirmPassword?.message}>
-          <Controller name="confirmPassword" control={control} render={({ field }) => <Input.Password {...field} autoComplete="new-password" />} />
+        <Form.Item label="Xác nhận mật khẩu" htmlFor="register-confirm-password" layout="vertical" validateStatus={errors.confirmPassword ? 'error' : undefined} help={errors.confirmPassword?.message}>
+          <Controller name="confirmPassword" control={control} render={({ field }) => <Input.Password {...field} id="register-confirm-password" size="large" autoComplete="new-password" placeholder="Nhập lại mật khẩu" />} />
         </Form.Item>
-        <Button type="primary" htmlType="submit" loading={isSubmitting} block>Đăng ký</Button>
+        <p className="mb-5 text-sm leading-6 text-slate-500">Mật khẩu cần 8–72 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</p>
+        <Button type="primary" htmlType="submit" size="large" loading={isSubmitting} block className="auth-shell__submit">Đăng ký</Button>
       </form>
-      <Typography.Paragraph className="mt-4">Đã có tài khoản? <Link to="/login">Đăng nhập</Link></Typography.Paragraph>
-    </Card>
+      <p className="auth-shell__footer">Đã có tài khoản? <Link to="/login">Đăng nhập</Link></p>
+    </AuthLayout>
   )
 }

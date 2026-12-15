@@ -1,0 +1,105 @@
+.users-page {
+  display: grid;
+  gap: 24px;
+}
+
+.users-page__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.users-page__eyebrow {
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.users-page__heading h1 {
+  margin: 8px 0 4px;
+  color: #111827;
+  font-size: clamp(28px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.users-page__heading p,
+.users-page__card-head p {
+  margin: 0;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.users-page__heading .ant-btn {
+  min-height: 42px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.users-page .users-page__card.ant-card {
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 9px;
+  box-shadow: 0 3px 14px rgba(17, 24, 39, 0.03);
+}
+
+.users-page .users-page__card > .ant-card-body {
+  padding: 24px;
+}
+
+.users-page__card-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.users-page__card-head h2 {
+  margin: 0 0 3px;
+  color: #111827;
+  font-size: 18px;
+}
+
+.users-page__search {
+  display: flex;
+  gap: 8px;
+  width: min(100%, 380px);
+}
+
+.users-page__search .ant-input {
+  min-width: 0;
+}
+
+.users-page__alert {
+  margin-bottom: 16px;
+}
+
+.users-page .ant-table-thead > tr > th {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+}
+
+.users-page .ant-table-tbody > tr > td {
+  color: #334155;
+}
+
+@media (max-width: 760px) {
+  .users-page__heading,
+  .users-page__card-head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .users-page__search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .users-page .users-page__card > .ant-card-body {
+    padding: 18px;
+  }
+}

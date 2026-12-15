@@ -5,8 +5,12 @@ const ExampleForm = lazy(() => import('./ExampleForm'))
 
 export function FormDemoRoute() {
   return (
-    <Suspense fallback={<Card>Đang tải form...</Card>}>
-      <ExampleForm />
-    </Suspense>
+    <div className="min-h-screen bg-slate-50 px-4 py-8">
+      <div className="mx-auto max-w-2xl">
+        <Suspense fallback={<Card>Đang tải form...</Card>}>
+          <ExampleForm />
+        </Suspense>
+      </div>
+    </div>
   )
 }

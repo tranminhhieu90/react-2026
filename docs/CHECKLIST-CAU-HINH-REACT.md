@@ -67,7 +67,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 4. Cấu hình server production trả `index.html` cho URL frontend khi dùng BrowserRouter (SPA fallback).
 5. Với trang nặng, dùng lazy loading theo route và kiểm tra fallback/loading.
 
-**Đã có:** một router gốc, `publicRoutes.tsx` cho `/`, `/form-demo`, `/login`, `/register`; `privateRoutes.tsx` và `RequireAdmin` cho `/admin/users`; route 404. Guard FE cần backend kiểm tra quyền thật.
+**Đã có:** một router gốc, `publicRoutes.tsx` cho `/`, `/login`, `/register`; `RequireAuth` bảo vệ `/form-demo`, `RequireRole` bảo vệ `/dashboard` cho user và `/admin`, `/admin/users` cho admin; route 404. Guard FE cần backend kiểm tra quyền thật.
 
 ## 7. State phía client và dữ liệu từ server
 
