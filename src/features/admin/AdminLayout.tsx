@@ -1,4 +1,5 @@
 import { Avatar, Button, Drawer } from 'antd'
+import { ChevronRight, LayoutDashboard, LogOut, Menu, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LanguageSelect } from '../../shared/components/LanguageSelect'
@@ -7,18 +8,6 @@ import { authApi } from '../auth/authApi'
 import { clearAuthSession } from '../auth/authSession'
 import { useAuthStore } from '../auth/authStore'
 import './AdminLayout.scss'
-
-function DashboardIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>
-}
-
-function UsersIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20v-2a6 6 0 0 1 12 0v2H3Z" /><path d="M17 5a3 3 0 0 1 0 6m1 4a5 5 0 0 1 3 5" /></svg>
-}
-
-function LogoutIcon() {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5" /><path d="M14 8l4 4-4 4m4-4H9" /></svg>
-}
 
 type SidebarProps = {
   onNavigate?: () => void
@@ -39,10 +28,10 @@ function Sidebar({ onNavigate, onLogout, loggingOut, userName, email }: SidebarP
       <nav className="admin-shell__side-nav" aria-label={t('admin.navigation')}>
         <span className="admin-shell__nav-label">{t('admin.menu')}</span>
         <NavLink to="/admin" end onClick={onNavigate} className={({ isActive }) => isActive ? 'admin-shell__nav-item is-active' : 'admin-shell__nav-item'}>
-          <DashboardIcon /><span>{t('admin.overview')}</span>
+          <LayoutDashboard size={18} strokeWidth={1.8} aria-hidden="true" /><span>{t('admin.overview')}</span>
         </NavLink>
         <NavLink to="/admin/users" onClick={onNavigate} className={({ isActive }) => isActive ? 'admin-shell__nav-item is-active' : 'admin-shell__nav-item'}>
-          <UsersIcon /><span>{t('user')}</span>
+          <Users size={18} strokeWidth={1.8} aria-hidden="true" /><span>{t('user')}</span>
         </NavLink>
       </nav>
       <div className="admin-shell__sidebar-bottom">
@@ -51,7 +40,7 @@ function Sidebar({ onNavigate, onLogout, loggingOut, userName, email }: SidebarP
           <div><strong>{userName ?? t('admin')}</strong><span>{email}</span></div>
         </div>
         <Button type="text" onClick={onLogout} loading={loggingOut} className="admin-shell__logout">
-          <LogoutIcon /> {t('logout')}
+          <LogOut size={18} strokeWidth={1.8} aria-hidden="true" /> {t('logout')}
         </Button>
       </div>
     </div>
@@ -109,9 +98,9 @@ export function AdminLayout() {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
           >
-            <span aria-hidden="true">☰</span>
+            <Menu size={20} aria-hidden="true" />
           </Button>
-          <div className="admin-shell__breadcrumb">{t('admin.breadcrumb')} <span aria-hidden="true">›</span> <strong>{pageName}</strong></div>
+          <div className="admin-shell__breadcrumb">{t('admin.breadcrumb')} <ChevronRight size={14} aria-hidden="true" /> <strong>{pageName}</strong></div>
           <div className="admin-shell__language"><LanguageSelect /></div>
           <div className="admin-shell__top-profile">
             <Avatar className="admin-shell__avatar">{user?.userName?.charAt(0).toUpperCase() ?? 'A'}</Avatar>

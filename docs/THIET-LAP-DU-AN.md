@@ -17,7 +17,7 @@ Nếu đã có bản sao dự án, chạy `nvm use` rồi cài đúng phiên b�
 ## 2. Cài các thư viện
 
 ```bash
-npm install antd zustand axios react-router-dom @tanstack/react-query react-hook-form zod @hookform/resolvers
+npm install antd zustand axios react-router-dom @tanstack/react-query react-hook-form zod @hookform/resolvers lucide-react
 npm install -D tailwindcss @tailwindcss/vite sass
 ```
 
@@ -31,11 +31,12 @@ npm install -D tailwindcss @tailwindcss/vite sass
 | `react-hook-form` | `^7.93.0` | Quản lý giá trị, lỗi và trạng thái form |
 | `zod` | `^4.6.7` | Định nghĩa schema và kiểm tra dữ liệu |
 | `@hookform/resolvers` | `^7.0.16` | Kết nối Zod với React Hook Form |
+| `lucide-react` | `^1.92.0` | Icon SVG cho giao diện |
 | `tailwindcss` | `^4.3.5` | Utility class cho bố cục và giao diện |
 | `@tailwindcss/vite` | `^4.3.5` | Tích hợp Tailwind 4 vào Vite |
 | `sass` | `^1.109.0` | Biên dịch các file `.scss` |
 
-`antd`, `zustand`, `axios`, `react-router-dom`, `@tanstack/react-query` và ba gói form là dependencies; Tailwind và Sass là devDependencies. React, TypeScript, Vite và ESLint đã có từ mẫu ban đầu. Mỗi lần cài bằng npm, `package.json` và `package-lock.json` được cập nhật.
+`antd`, `zustand`, `axios`, `react-router-dom`, `@tanstack/react-query`, `lucide-react` và ba gói form là dependencies; Tailwind và Sass là devDependencies. React, TypeScript, Vite và ESLint đã có từ mẫu ban đầu. Mỗi lần cài bằng npm, `package.json` và `package-lock.json` được cập nhật.
 
 ## 3. Kết nối Tailwind với Vite
 
@@ -96,6 +97,21 @@ import { ConfigProvider } from 'antd'
 ```
 
 Đoạn JSX trên minh họa nội dung provider, không phải toàn bộ file. `src/main.tsx` render `<AppProviders><RouterProvider router={router} /></AppProviders>`. `colorPrimary` là màu chủ đạo cho các component Ant Design. Khi đổi màu chủ đạo, chỉnh token ở `src/app/AppProviders.tsx`; dùng Tailwind chủ yếu cho layout, spacing và các phần tự thiết kế. `src/pages/home/HomePage.tsx` minh họa `Card`, `Space`, `Typography` kết hợp utility class Tailwind.
+
+### Icon với Lucide
+
+`lucide-react` không cần provider hay cấu hình Vite. Import từng icon theo tên trong component. `src/features/admin/AdminLayout.tsx` đang dùng icon cho menu, điều hướng và đăng xuất:
+
+```tsx
+import { LayoutDashboard, LogOut, Menu, Users } from 'lucide-react'
+
+<LayoutDashboard size={18} strokeWidth={1.8} aria-hidden="true" />
+<Users size={18} strokeWidth={1.8} aria-hidden="true" />
+<LogOut size={18} strokeWidth={1.8} aria-hidden="true" />
+<Menu size={20} aria-hidden="true" />
+```
+
+Icon nhận màu từ `currentColor`, nên đổi màu qua `color` của phần tử chứa hoặc truyền prop `color`. Dùng `size` để chỉnh kích thước và `strokeWidth` để chỉnh độ dày nét. Với nút chỉ có icon, đặt `aria-label` cho nút; icon trang trí dùng `aria-hidden="true"`.
 
 ## 6. Tạo state dùng chung với Zustand
 

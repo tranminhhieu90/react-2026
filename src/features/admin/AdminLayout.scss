@@ -176,9 +176,11 @@
   font-size: 13px;
 }
 
-.admin-shell__breadcrumb span {
+.admin-shell__breadcrumb svg {
+  display: inline-block;
   margin: 0 8px;
   color: #9ca3af;
+  vertical-align: middle;
 }
 
 .admin-shell__breadcrumb strong {
