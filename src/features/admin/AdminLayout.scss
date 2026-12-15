@@ -247,7 +247,10 @@
     padding: 20px 16px;
   }
 
-  .admin-shell__top-profile span {
+  .admin-shell__top-profile {
     display: none;
   }
 }
+
+.admin-shell__language { margin-left: auto; }
+.admin-shell__top-profile { margin-left: 0; }

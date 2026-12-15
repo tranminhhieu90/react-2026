@@ -1,30 +1,43 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Button, Card, Form, Input, Typography } from 'antd'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { z } from 'zod'
+import { useTranslation } from 'react-i18next'
 import { getDashboardPath } from '../../auth/authRoutes'
 import { useAuthStore } from '../../auth/authStore'
 
-const exampleFormSchema = z.object({
-  name: z.string().min(2, 'Tên cần ít nhất 2 ký tự'),
-  email: z.email('Email không hợp lệ'),
-})
+function getExampleFormSchema(t: (key: string) => string) {
+  return z.object({
+    name: z.string().min(2, t('validation.nameMin')),
+    email: z.email(t('validation.email')),
+  })
+}
 
-type ExampleFormValues = z.infer<typeof exampleFormSchema>
+type ExampleFormValues = z.infer<ReturnType<typeof getExampleFormSchema>>
 
 export default function ExampleForm() {
+  const { t, i18n } = useTranslation()
+  const previousLanguage = useRef(i18n.language)
+  const exampleFormSchema = getExampleFormSchema(t)
   const [submittedName, setSubmittedName] = useState('')
   const user = useAuthStore((state) => state.user)
   const {
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isSubmitted },
+    trigger,
   } = useForm<ExampleFormValues>({
     resolver: zodResolver(exampleFormSchema),
     defaultValues: { name: '', email: '' },
   })
+
+  useEffect(() => {
+    if (previousLanguage.current === i18n.language) return
+    previousLanguage.current = i18n.language
+    if (isSubmitted || Object.keys(errors).length > 0) void trigger()
+  }, [i18n.language, isSubmitted, errors, trigger])
 
   const onSubmit = (values: ExampleFormValues) => {
     setSubmittedName(values.name)
@@ -32,14 +45,13 @@ export default function ExampleForm() {
 
   return (
     <Card>
-      <Typography.Title level={2}>Form mẫu</Typography.Title>
+      <Typography.Title level={2}>{t('form.title')}</Typography.Title>
       <Typography.Paragraph>
-        React Hook Form quản lý giá trị, Zod kiểm tra dữ liệu và Ant Design hiển
-        thị các trường nhập.
+        {t('form.description')}
       </Typography.Paragraph>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <Form.Item
-          label="Họ tên"
+          label={t('form.name')}
           layout="vertical"
           validateStatus={errors.name ? 'error' : undefined}
           help={errors.name?.message}
@@ -47,7 +59,7 @@ export default function ExampleForm() {
           <Controller
             name="name"
             control={control}
-            render={({ field }) => <Input {...field} placeholder="Nguyễn Văn A" />}
+            render={({ field }) => <Input {...field} placeholder={t('form.namePlaceholder')} />}
           />
         </Form.Item>
         <Form.Item
@@ -59,20 +71,20 @@ export default function ExampleForm() {
           <Controller
             name="email"
             control={control}
-            render={({ field }) => <Input {...field} placeholder="ban@example.com" />}
+            render={({ field }) => <Input {...field} placeholder={t('auth.emailPlaceholder')} />}
           />
         </Form.Item>
         <Button type="primary" htmlType="submit" loading={isSubmitting}>
-          Kiểm tra form
+          {t('form.check')}
         </Button>
       </form>
       {submittedName && (
         <Typography.Paragraph className="mt-4">
-          Dữ liệu hợp lệ cho {submittedName}. Form mẫu không gửi API.
+          {t('form.success', { name: submittedName })}
         </Typography.Paragraph>
       )}
       <div className="mt-4">
-        <Link to={getDashboardPath(user?.role ?? 'user')}>Về dashboard</Link>
+        <Link to={getDashboardPath(user?.role ?? 'user')}>{t('form.back')}</Link>
       </div>
     </Card>
   )

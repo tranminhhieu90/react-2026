@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { Alert, Form, Input, Modal } from 'antd'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Controller, useForm } from 'react-hook-form'
-import { createUserSchema, updateUserFormSchema } from '../usersSchemas'
+import { getCreateUserSchema, getUpdateUserFormSchema } from '../usersSchemas'
 import type { CreateUserValues } from '../usersSchemas'
 import type { User } from '../../../shared/types/user'
 import { getApiErrorMessage } from '../../../shared/api/apiError'
@@ -18,19 +19,27 @@ type UserFormProps = {
 }
 
 export function UserForm({ open, user, onClose, onSaved }: UserFormProps) {
-  const [serverError, setServerError] = useState('')
+  const { t, i18n } = useTranslation()
+  const previousLanguage = useRef(i18n.language)
+  const [serverError, setServerError] = useState<unknown>(null)
   const saveUser = useMutation({
     mutationFn: (values: CreateUserValues) => user
       ? usersApi.update(user.id, { email: values.email, userName: values.userName })
       : usersApi.create(values),
   })
-  const { control, handleSubmit, formState: { errors, isSubmitting } } = useForm<CreateUserValues>({
-    resolver: zodResolver(user ? updateUserFormSchema : createUserSchema),
+  const { control, handleSubmit, trigger, formState: { errors, isSubmitting, isSubmitted } } = useForm<CreateUserValues>({
+    resolver: zodResolver(user ? getUpdateUserFormSchema(t) : getCreateUserSchema(t)),
     defaultValues: { userName: '', email: '', password: '' },
   })
 
+  useEffect(() => {
+    if (previousLanguage.current === i18n.language) return
+    previousLanguage.current = i18n.language
+    if (isSubmitted || Object.keys(errors).length > 0) void trigger()
+  }, [i18n.language, isSubmitted, errors, trigger])
+
   const onSubmit = handleSubmit(async (values) => {
-    setServerError('')
+    setServerError(null)
     try {
       await saveUser.mutateAsync({
         email: values.email.trim().toLowerCase(),
@@ -40,24 +49,24 @@ export function UserForm({ open, user, onClose, onSaved }: UserFormProps) {
       onSaved()
       onClose()
     } catch (error) {
-      setServerError(getApiErrorMessage(error))
+      setServerError(error)
     }
   })
 
   return (
-    <Modal title={user ? 'Sửa người dùng' : 'Thêm người dùng'} className="users-form-modal" width={700} open={open} onCancel={onClose} onOk={() => void onSubmit()} okText={user ? 'Lưu' : 'Tạo'} okButtonProps={{ loading: isSubmitting }} cancelButtonProps={{ disabled: isSubmitting }} closable={!isSubmitting} maskClosable={!isSubmitting}>
-      {serverError && <Alert type="error" showIcon message={serverError} className="mb-4" />}
+    <Modal title={user ? t('users.edit') : t('users.add')} className="users-form-modal" width={700} open={open} onCancel={onClose} onOk={() => void onSubmit()} okText={user ? t('save') : t('create')} okButtonProps={{ loading: isSubmitting }} cancelButtonProps={{ disabled: isSubmitting }} closable={!isSubmitting} maskClosable={!isSubmitting}>
+      {serverError !== null && <Alert type="error" showIcon message={getApiErrorMessage(serverError)} className="mb-4" />}
       <form onSubmit={onSubmit} noValidate>
         <div className="users-form-modal__grid">
-          <Form.Item label="Tên người dùng" htmlFor="user-form-username" layout="vertical" validateStatus={errors.userName ? 'error' : undefined} help={errors.userName?.message}>
-            <Controller name="userName" control={control} render={({ field }) => <Input {...field} id="user-form-username" size="large" autoComplete="username" placeholder="Nhập tên người dùng" />} />
+          <Form.Item label={t('username')} htmlFor="user-form-username" layout="vertical" validateStatus={errors.userName ? 'error' : undefined} help={errors.userName?.message}>
+            <Controller name="userName" control={control} render={({ field }) => <Input {...field} id="user-form-username" size="large" autoComplete="username" placeholder={t('users.enterName')} />} />
           </Form.Item>
-          <Form.Item label="Email" htmlFor="user-form-email" layout="vertical" validateStatus={errors.email ? 'error' : undefined} help={errors.email?.message}>
-            <Controller name="email" control={control} render={({ field }) => <Input {...field} id="user-form-email" type="email" size="large" autoComplete="email" placeholder="ban@example.com" />} />
+          <Form.Item label={t('email')} htmlFor="user-form-email" layout="vertical" validateStatus={errors.email ? 'error' : undefined} help={errors.email?.message}>
+            <Controller name="email" control={control} render={({ field }) => <Input {...field} id="user-form-email" type="email" size="large" autoComplete="email" placeholder={t('auth.emailPlaceholder')} />} />
           </Form.Item>
         </div>
-        {!user && <Form.Item label="Mật khẩu" htmlFor="user-form-password" layout="vertical" validateStatus={errors.password ? 'error' : undefined} help={errors.password?.message}>
-          <Controller name="password" control={control} render={({ field }) => <Input.Password {...field} id="user-form-password" size="large" autoComplete="new-password" placeholder="Nhập mật khẩu" />} />
+        {!user && <Form.Item label={t('password')} htmlFor="user-form-password" layout="vertical" validateStatus={errors.password ? 'error' : undefined} help={errors.password?.message}>
+          <Controller name="password" control={control} render={({ field }) => <Input.Password {...field} id="user-form-password" size="large" autoComplete="new-password" placeholder={t('auth.enterPassword')} />} />
         </Form.Item>}
       </form>
     </Modal>

@@ -37,6 +37,6 @@ Chỉ các biến môi trường bắt đầu bằng `VITE_` được đưa vào
 ## Khi cần mở rộng
 
 - Kiểm thử: thêm Vitest và Testing Library khi bắt đầu viết test.
-- Đa ngôn ngữ: thêm i18next khi có yêu cầu chuyển ngôn ngữ.
+- Đa ngôn ngữ: i18next hỗ trợ tiếng Việt và tiếng Anh; chọn ngôn ngữ trên header, lưu trong localStorage.
 
 Không cần cài sẵn các gói này trước khi có tính năng tương ứng.

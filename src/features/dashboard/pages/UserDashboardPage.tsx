@@ -1,5 +1,7 @@
 import { Avatar, Button, Card } from "antd";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { LanguageSelect } from "../../../shared/components/LanguageSelect";
 import { Link, useNavigate } from "react-router-dom";
 import { authApi } from "../../auth/authApi";
 import { clearAuthSession } from "../../auth/authSession";
@@ -8,6 +10,7 @@ import { CounterButtons } from "../../counter/components/CounterButtons";
 import "./UserDashboardPage.scss";
 
 export function UserDashboardPage() {
+  const { t } = useTranslation();
   const user = useAuthStore((state) => state.user);
   const [loggingOut, setLoggingOut] = useState(false);
   const navigate = useNavigate();
@@ -26,26 +29,27 @@ export function UserDashboardPage() {
         <Link to="/" className="user-dashboard__brand">
           <span aria-hidden="true">R</span> React 2026
         </Link>
-        <nav aria-label="Điều hướng người dùng">
-          <Link to="/">Trang chủ</Link>
+        <nav aria-label={t('dashboard.navigation')}>
+          <Link to="/">{t('home')}</Link>
           <Button onClick={() => void logout()} loading={loggingOut}>
-            Đăng xuất
+            {t('logout')}
           </Button>
+          <LanguageSelect />
         </nav>
       </header>
 
       <main className="user-dashboard__main">
         <section className="user-dashboard__intro">
-          <span className="user-dashboard__eyebrow">KHÔNG GIAN CỦA BẠN</span>
-          <h1>Chào mừng, {user?.userName ?? "bạn"}.</h1>
+          <span className="user-dashboard__eyebrow">{t('dashboard.eyebrow')}</span>
+          <h1>{t('dashboard.welcome', { name: user?.userName ?? t('dashboard.you') })}</h1>
           <p>
-            Truy cập thông tin tài khoản và các tính năng hiện có của hệ thống.
+            {t('dashboard.description')}
           </p>
         </section>
 
         <div className="user-dashboard__grid">
           <Card className="user-dashboard__card user-dashboard__account">
-            <span className="user-dashboard__label">TÀI KHOẢN</span>
+            <span className="user-dashboard__label">{t('dashboard.account')}</span>
             <div className="user-dashboard__identity">
               <Avatar size={52}>
                 {user?.userName?.charAt(0).toUpperCase() ?? "U"}
@@ -55,22 +59,22 @@ export function UserDashboardPage() {
                 <span>{user?.email}</span>
               </div>
             </div>
-            <p>Vai trò: Người dùng</p>
+            <p>{t('dashboard.role')}</p>
           </Card>
 
           <Card className="user-dashboard__card">
-            <span className="user-dashboard__label">BIỂU MẪU</span>
-            <h2>Khám phá form mẫu</h2>
-            <p>Thử biểu mẫu và cách hệ thống hiển thị lỗi nhập liệu.</p>
+            <span className="user-dashboard__label">{t('dashboard.forms')}</span>
+            <h2>{t('dashboard.formTitle')}</h2>
+            <p>{t('dashboard.formDescription')}</p>
             <Link to="/form-demo" className="user-dashboard__feature-link">
-              Mở form mẫu
+              {t('dashboard.openForm')}
             </Link>
           </Card>
 
           <Card className="user-dashboard__card">
-            <span className="user-dashboard__label">TƯƠNG TÁC</span>
-            <h2>Bộ đếm</h2>
-            <p>Thử một tính năng tương tác có sẵn trong dự án.</p>
+            <span className="user-dashboard__label">{t('dashboard.interaction')}</span>
+            <h2>{t('dashboard.counter')}</h2>
+            <p>{t('dashboard.counterDescription')}</p>
             <div className="user-dashboard__counter">
               <CounterButtons />
             </div>

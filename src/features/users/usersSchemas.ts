@@ -1,9 +1,16 @@
 import { z } from 'zod'
-import { email, userName, password } from '../../shared/validation/userFields'
+import { createUserFields } from '../../shared/validation/userFields'
+import type { Translate } from '../../shared/validation/userFields'
 
-export const createUserSchema = z.object({ userName, email, password })
-export const updateUserSchema = z.object({ userName, email })
-export const updateUserFormSchema = updateUserSchema.extend({ password: z.string() })
+export function getCreateUserSchema(t: Translate) {
+  const { userName, email, password } = createUserFields(t)
+  return z.object({ userName, email, password })
+}
 
-export type CreateUserValues = z.input<typeof createUserSchema>
-export type UpdateUserValues = z.input<typeof updateUserSchema>
+export function getUpdateUserFormSchema(t: Translate) {
+  const { userName, email } = createUserFields(t)
+  return z.object({ userName, email, password: z.string() })
+}
+
+export type CreateUserValues = z.input<ReturnType<typeof getCreateUserSchema>>
+export type UpdateUserValues = z.input<ReturnType<typeof getUpdateUserFormSchema>>

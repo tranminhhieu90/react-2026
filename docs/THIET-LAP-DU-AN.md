@@ -266,6 +266,7 @@ react-2026/
 │   │   ├── users/               # Page, form, API, schema và types users
 │   │   ├── counter/             # UI và Zustand store mẫu
 │   │   └── form-demo/           # Form RHF/Zod và route lazy
+│   ├── i18n/                   # Cấu hình và bản dịch vi/en
 │   ├── shared/
 │   │   ├── api/                  # Axios client và xử lý lỗi API
 │   │   ├── types/                # Kiểu dữ liệu dùng nhiều feature
@@ -298,11 +299,12 @@ src/features/users/
 3. Đặt SCSS riêng cạnh component, scope selector để không ảnh hưởng Ant Design. Đặt test cạnh mã được kiểm tra khi bắt đầu có test suite.
 4. Dùng `pages/` và `components/` trong feature có nhiều file giao diện; chỉ thêm `hooks/`, `layouts/` hay alias import khi thực sự cần; nếu dùng alias, cấu hình đồng thời TypeScript và Vite.
 
+Ứng dụng dùng `src/i18n/` cho bản dịch tiếng Việt và tiếng Anh. Bộ chọn ngôn ngữ ở header lưu lựa chọn trong `localStorage` với khóa `app-language`. Thêm khóa dịch tương ứng vào `locales/vi.json` và `locales/en.json` khi bổ sung giao diện.
+
 ## 13. Thư viện và thư mục chỉ thêm khi có nhu cầu
 
 | Nhu cầu | Lựa chọn | Vì sao chưa cài sẵn |
 | --- | --- | --- |
 | Kiểm thử component và logic | `vitest`, `@testing-library/react`, `jsdom` | Chưa có tính năng hoặc test suite để kiểm thử |
-| Nhiều ngôn ngữ | `i18next`, `react-i18next` | Hiện ứng dụng chỉ dùng tiếng Việt |
 
 Tương tự, chỉ thêm `layouts/`, `shared/components/` hoặc `config/` khi đã có yêu cầu thật. FE đã có auth/users theo contract nhưng chưa kiểm thử tích hợp với backend và chưa có test suite. Không tạo module giả hoặc thư mục rỗng.

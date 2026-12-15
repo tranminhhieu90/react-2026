@@ -212,3 +212,12 @@
     margin-bottom: 26px;
   }
 }
+
+.auth-shell__language {
+  align-self: flex-end;
+  margin-top: -32px;
+}
+
+@media (max-width: 480px) {
+  .auth-shell__language { margin-top: 12px; }
+}

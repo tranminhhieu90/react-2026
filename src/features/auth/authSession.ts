@@ -1,3 +1,4 @@
+import i18n from '../../i18n'
 import { authHttp } from '../../shared/api/client'
 import type { ApiResponse } from '../../shared/api/client'
 import { queryClient } from '../../shared/queryClient'
@@ -25,7 +26,7 @@ export function refreshAuthSession(): Promise<string> {
       .post<ApiResponse<AuthData>>('/auth/refresh')
       .then(({ data }) => {
         if (currentVersion !== sessionVersion) {
-          throw new Error('Phiên đăng nhập đã thay đổi')
+          throw new Error(i18n.t('auth.sessionChanged'))
         }
         useAuthStore.getState().setSession(data.data.accessToken, data.data.user)
         return data.data.accessToken

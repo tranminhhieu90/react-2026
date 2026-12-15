@@ -1,5 +1,7 @@
 import { Avatar, Button, Drawer } from 'antd'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { LanguageSelect } from '../../shared/components/LanguageSelect'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { authApi } from '../auth/authApi'
 import { clearAuthSession } from '../auth/authSession'
@@ -27,28 +29,29 @@ type SidebarProps = {
 }
 
 function Sidebar({ onNavigate, onLogout, loggingOut, userName, email }: SidebarProps) {
+  const { t } = useTranslation()
   return (
     <div className="admin-shell__sidebar-inner">
       <Link to="/admin" onClick={onNavigate} className="admin-shell__brand">
         <span className="admin-shell__brand-mark" aria-hidden="true">R</span>
         <span><strong>REACT</strong> DASHBOARD</span>
       </Link>
-      <nav className="admin-shell__side-nav" aria-label="Điều hướng quản trị">
-        <span className="admin-shell__nav-label">MENU</span>
+      <nav className="admin-shell__side-nav" aria-label={t('admin.navigation')}>
+        <span className="admin-shell__nav-label">{t('admin.menu')}</span>
         <NavLink to="/admin" end onClick={onNavigate} className={({ isActive }) => isActive ? 'admin-shell__nav-item is-active' : 'admin-shell__nav-item'}>
-          <DashboardIcon /><span>Tổng quan</span>
+          <DashboardIcon /><span>{t('admin.overview')}</span>
         </NavLink>
         <NavLink to="/admin/users" onClick={onNavigate} className={({ isActive }) => isActive ? 'admin-shell__nav-item is-active' : 'admin-shell__nav-item'}>
-          <UsersIcon /><span>Người dùng</span>
+          <UsersIcon /><span>{t('user')}</span>
         </NavLink>
       </nav>
       <div className="admin-shell__sidebar-bottom">
         <div className="admin-shell__sidebar-profile">
           <Avatar className="admin-shell__avatar">{userName?.charAt(0).toUpperCase() ?? 'A'}</Avatar>
-          <div><strong>{userName ?? 'Quản trị viên'}</strong><span>{email}</span></div>
+          <div><strong>{userName ?? t('admin')}</strong><span>{email}</span></div>
         </div>
         <Button type="text" onClick={onLogout} loading={loggingOut} className="admin-shell__logout">
-          <LogoutIcon /> Đăng xuất
+          <LogoutIcon /> {t('logout')}
         </Button>
       </div>
     </div>
@@ -56,12 +59,13 @@ function Sidebar({ onNavigate, onLogout, loggingOut, userName, email }: SidebarP
 }
 
 export function AdminLayout() {
+  const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
   const user = useAuthStore((state) => state.user)
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const pageName = pathname === '/admin' ? 'Tổng quan' : 'Người dùng'
+  const pageName = pathname === '/admin' ? t('admin.overview') : t('users.title')
 
   async function logout() {
     setLoggingOut(true)
@@ -89,7 +93,7 @@ export function AdminLayout() {
         open={menuOpen}
         onClose={() => setMenuOpen(false)}
         width={272}
-        title="Điều hướng quản trị"
+        title={t('admin.navigation')}
         className="admin-shell__drawer"
         styles={{ body: { padding: 0 } }}
       >
@@ -101,16 +105,17 @@ export function AdminLayout() {
           <Button
             type="text"
             className="admin-shell__menu-button"
-            aria-label="Mở menu quản trị"
+            aria-label={t('admin.openMenu')}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
           >
             <span aria-hidden="true">☰</span>
           </Button>
-          <div className="admin-shell__breadcrumb">Quản trị <span aria-hidden="true">›</span> <strong>{pageName}</strong></div>
+          <div className="admin-shell__breadcrumb">{t('admin.breadcrumb')} <span aria-hidden="true">›</span> <strong>{pageName}</strong></div>
+          <div className="admin-shell__language"><LanguageSelect /></div>
           <div className="admin-shell__top-profile">
             <Avatar className="admin-shell__avatar">{user?.userName?.charAt(0).toUpperCase() ?? 'A'}</Avatar>
-            <span>{user?.userName ?? 'Quản trị viên'}</span>
+            <span>{user?.userName ?? t('admin')}</span>
           </div>
         </header>
         <div className="admin-shell__content">

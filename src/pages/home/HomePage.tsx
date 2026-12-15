@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { LanguageSelect } from '../../shared/components/LanguageSelect'
 import { getDashboardPath } from '../../features/auth/authRoutes'
 import { useAuthStore } from '../../features/auth/authStore'
 import './HomePage.scss'
 
 export function HomePage() {
+  const { t } = useTranslation()
   const status = useAuthStore((state) => state.status)
   const user = useAuthStore((state) => state.user)
   const destination = user ? getDashboardPath(user.role) : '/login'
@@ -12,32 +15,33 @@ export function HomePage() {
     <div className="home-page">
       <header className="home-page__header">
         <Link to="/" className="home-page__brand"><span aria-hidden="true">R</span> React 2026</Link>
-        <nav aria-label="Điều hướng chính">
-          <a href="#gioi-thieu">Giới thiệu</a>
+        <nav aria-label={t('nav.main')}>
+          <a href="#gioi-thieu">{t('nav.about')}</a>
           {status === 'authenticated' && user ? (
-            <Link to={destination}>Dashboard của tôi</Link>
+            <Link to={destination}>{t('nav.myDashboard')}</Link>
           ) : (
             <>
-              <Link to="/login">Đăng nhập</Link>
-              <Link to="/register" className="home-page__nav-primary">Đăng ký</Link>
+              <Link to="/login">{t('login')}</Link>
+              <Link to="/register" className="home-page__nav-primary">{t('register')}</Link>
             </>
           )}
+          <LanguageSelect />
         </nav>
       </header>
 
       <main className="home-page__main">
         <section className="home-page__hero" aria-labelledby="home-heading">
           <div className="home-page__hero-copy">
-            <span className="home-page__eyebrow">NỀN TẢNG REACT 2026</span>
-            <h1 id="home-heading">Một không gian rõ ràng cho mọi tài khoản.</h1>
-            <p>React 2026 kết nối trải nghiệm người dùng và công cụ quản trị trong một hệ thống dễ bắt đầu, dễ sử dụng.</p>
+            <span className="home-page__eyebrow">{t('home.eyebrow')}</span>
+            <h1 id="home-heading">{t('home.hero.title')}</h1>
+            <p>{t('home.hero.description')}</p>
             <div className="home-page__actions">
               {status === 'authenticated' && user ? (
-                <Link to={destination} className="home-page__button-primary">Vào dashboard <span aria-hidden="true">→</span></Link>
+                <Link to={destination} className="home-page__button-primary">{t('home.enterDashboard')} <span aria-hidden="true">→</span></Link>
               ) : (
                 <>
-                  <Link to="/register" className="home-page__button-primary">Tạo tài khoản <span aria-hidden="true">→</span></Link>
-                  <Link to="/login" className="home-page__button-secondary">Đã có tài khoản</Link>
+                  <Link to="/register" className="home-page__button-primary">{t('home.createAccount')} <span aria-hidden="true">→</span></Link>
+                  <Link to="/login" className="home-page__button-secondary">{t('home.hasAccount')}</Link>
                 </>
               )}
             </div>
@@ -57,35 +61,35 @@ export function HomePage() {
 
         <section id="gioi-thieu" className="home-page__features" aria-labelledby="features-heading">
           <div className="home-page__section-head">
-            <span className="home-page__eyebrow">HỆ THỐNG</span>
-            <h2 id="features-heading">Bắt đầu nhanh, quản lý rõ ràng.</h2>
+            <span className="home-page__eyebrow">{t('home.system')}</span>
+            <h2 id="features-heading">{t('home.featuresTitle')}</h2>
           </div>
           <div className="home-page__feature-grid">
             <article>
               <span className="home-page__feature-number">01</span>
-              <h3>Tài khoản cá nhân</h3>
-              <p>Đăng ký, đăng nhập và truy cập dashboard dành cho người dùng.</p>
+              <h3>{t('home.feature1.title')}</h3>
+              <p>{t('home.feature1.description')}</p>
             </article>
             <article>
               <span className="home-page__feature-number">02</span>
-              <h3>Phân quyền truy cập</h3>
-              <p>Mỗi vai trò được đưa tới khu vực phù hợp sau khi đăng nhập.</p>
+              <h3>{t('home.feature2.title')}</h3>
+              <p>{t('home.feature2.description')}</p>
             </article>
             <article>
               <span className="home-page__feature-number">03</span>
-              <h3>Quản trị người dùng</h3>
-              <p>Quản trị viên xem, tìm kiếm và quản lý tài khoản trong hệ thống.</p>
+              <h3>{t('home.feature3.title')}</h3>
+              <p>{t('home.feature3.description')}</p>
             </article>
           </div>
         </section>
 
         <section className="home-page__callout">
           <div>
-            <h2>Sẵn sàng bắt đầu?</h2>
-            <p>Đăng nhập để tiếp tục hoặc tạo tài khoản mới trong vài bước.</p>
+            <h2>{t('home.callout.title')}</h2>
+            <p>{t('home.callout.description')}</p>
           </div>
           <Link to={destination} className="home-page__button-primary">
-            {status === 'authenticated' && user ? 'Vào dashboard' : 'Đăng nhập'} <span aria-hidden="true">→</span>
+            {status === 'authenticated' && user ? t('home.enterDashboard') : t('login')} <span aria-hidden="true">→</span>
           </Link>
         </section>
       </main>
