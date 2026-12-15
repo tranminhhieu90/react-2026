@@ -8,7 +8,7 @@
 - Chỉ `admin` được vào `/admin` và `/admin/users` và gọi API quản lý người dùng. `user` đăng nhập thành công vào `/dashboard`. Không cho phép người đăng ký tự chọn vai trò.
 - Admin xem danh sách, tìm kiếm theo `userName`, phân trang, tạo, sửa email/tên và xóa mềm người dùng. Admin mới tạo user chỉ với vai trò `user`; đổi vai trò và đặt lại mật khẩu nằm ngoài phạm vi.
 - Tài khoản admin đầu tiên được tạo bằng script/seed an toàn, lấy mật khẩu từ biến môi trường lúc chạy; không có tài khoản/mật khẩu mặc định trong repo.
-- Access token là JWT ngắn hạn, **15 phút**, trả trong JSON và chỉ giữ trong bộ nhớ FE. Refresh token là JWT **7 ngày**, lưu hash phía BE và gửi qua cookie `HttpOnly`; không trả refresh token trong JSON, không lưu token vào `localStorage`/`sessionStorage`.
+- Access token là JWT ngắn hạn, **15 phút**, trả trong JSON và được FE lưu bằng Zustand persist vào localStorage. Refresh token là JWT **7 ngày**, lưu hash phía BE và gửi qua cookie `HttpOnly`; không trả refresh token trong JSON và không lưu refresh token vào `localStorage`/`sessionStorage`.
 - MVP chỉ hỗ trợ **một phiên đăng nhập đang hoạt động cho mỗi user**. BE lưu hash của refresh token hiện hành và `sessionVersion` của user; cả hai JWT chứa version này. Đăng nhập mới/đăng xuất tăng version để vô hiệu access token cũ. Refresh token có `jti` duy nhất, được xoay vòng và cập nhật hash sau mỗi lần làm mới.
 - Sau khi xóa user hoặc hạ quyền, API phải dùng user/role hiện tại từ DB, không chỉ tin role trong JWT còn hạn. User bị xóa mềm không đăng nhập/refresh/gọi API được.
 
@@ -26,7 +26,7 @@
 | `/admin` | Admin | Dashboard tổng quan quản trị |
 | `/admin/users` | Admin | Bảng user, tìm kiếm, phân trang, tạo/sửa/xóa |
 
-Truy cập trực tiếp route được bảo vệ: FE khôi phục phiên qua `/auth/refresh` một lần, hiển thị trạng thái đang kiểm tra; nếu chưa đăng nhập chuyển `/login` và giữ URL quay lại, nếu sai vai trò hiển thị trang không có quyền. Guard FE chỉ phục vụ UX; BE bắt buộc kiểm tra quyền. Refresh thất bại thì xóa access token trong bộ nhớ và chuyển tới đăng nhập. Không tạo vòng lặp refresh.
+Truy cập trực tiếp route được bảo vệ: FE khôi phục phiên qua `/auth/refresh` một lần, hiển thị trạng thái đang kiểm tra; nếu chưa đăng nhập chuyển `/login` và giữ URL quay lại, nếu sai vai trò hiển thị trang không có quyền. Guard FE chỉ phục vụ UX; BE bắt buộc kiểm tra quyền. Refresh thất bại thì xóa access token trong Zustand/localStorage và chuyển tới đăng nhập. Không tạo vòng lặp refresh.
 
 ## 3. Kết nối local và quy ước response
 
@@ -70,7 +70,7 @@ Ví dụ `GET /users`:
 
 ## 5. Refresh và xử lý lỗi ở FE
 
-1. Sau login giữ access token và `user` trong bộ nhớ; browser tự giữ refresh cookie. API cần auth gắn `Authorization: Bearer <accessToken>`.
+1. Sau login giữ access token trong Zustand persist/localStorage và `user` trong bộ nhớ; browser tự giữ refresh cookie. API cần auth gắn `Authorization: Bearer <accessToken>`.
 2. Khi tải lại trang, gọi `POST /auth/refresh` để lấy access token mới rồi tải `/auth/me` hoặc dùng `user` trong response refresh. Không coi trạng thái ban đầu là chưa đăng nhập khi request còn chạy.
 3. Khi một request nhận 401 do access hết hạn, chỉ **một** request refresh chạy tại một thời điểm; các request khác chờ cùng kết quả. Retry request ban đầu tối đa một lần. Không refresh/retry chính `/auth/login`, `/auth/register`, `/auth/refresh`.
 4. Refresh lỗi: xóa state auth, không retry vô hạn, đưa user về `/login`. 403: hiển thị không có quyền, không refresh. Logout gọi API rồi xóa state dù request lỗi; BE xóa cookie và hash khi có cookie hợp lệ.
@@ -80,7 +80,7 @@ Ví dụ `GET /users`:
 
 **BE `/home/thinkpad/projects/nestjs-2026`:** giữ route/response envelope đang có, cập nhật auth sang refresh cookie; sửa `expiresIn` login hiện trả nhầm chuỗi access token; thêm `/auth/me`; chuẩn hóa lỗi/code và HTTP status; bảo vệ toàn bộ `/users` bằng `JwtAuthGuard` + `RolesGuard` (`ADMIN`), kiểm tra user/role/`sessionVersion` hiện tại từ DB; tạo migration cho `sessionVersion`, tăng version khi login/logout, dùng `jti` mới mỗi lần xoay refresh token; dùng DTO response an toàn, giới hạn DTO create/update; xóa mềm và bảo vệ admin; tạo seed admin; cập nhật Swagger, test auth/refresh/role/CRUD. Không log token hoặc password.
 
-**FE `/home/thinkpad/projects/react-2026`:** thêm proxy Vite, auth API/client/state bộ nhớ, refresh single-flight, route `/register`, `/login`, `/admin/users` và guard admin; form dùng React Hook Form + Zod + Ant Design, bảng/query/mutation dùng TanStack Query; xử lý 401/403/409/validation, trạng thái tải và responsive. Không lưu token vào Zustand persist, storage hoặc URL; không tự đổi API contract.
+**FE `/home/thinkpad/projects/react-2026`:** thêm proxy Vite, auth API/client/state bộ nhớ, refresh single-flight, route `/register`, `/login`, `/admin/users` và guard admin; form dùng React Hook Form + Zod + Ant Design, bảng/query/mutation dùng TanStack Query; xử lý 401/403/409/validation, trạng thái tải và responsive. Chỉ lưu access token vào Zustand persist/localStorage; không lưu refresh token vào storage hoặc URL; không tự đổi API contract.
 
 ## 7. Thứ tự triển khai và nghiệm thu
 

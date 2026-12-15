@@ -1,6 +1,7 @@
-import { api, authHttp } from '../../lib/api'
-import type { ApiResponse } from '../../lib/api'
-import type { AuthData, User } from './authTypes'
+import { api, authHttp } from '../../shared/api/client'
+import type { ApiResponse } from '../../shared/api/client'
+import type { AuthData } from './authTypes'
+import type { User } from '../../shared/types/user'
 
 export type RegisterInput = {
   userName: string

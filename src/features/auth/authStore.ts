@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import type { User } from './authTypes'
+import { createJSONStorage, persist } from 'zustand/middleware'
+import type { User } from '../../shared/types/user'
 
 type AuthState = {
   accessToken: string | null
@@ -9,11 +10,20 @@ type AuthState = {
   clearSession: () => void
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-  accessToken: null,
-  user: null,
-  status: 'loading',
-  setSession: (accessToken, user) =>
-    set({ accessToken, user, status: 'authenticated' }),
-  clearSession: () => set({ accessToken: null, user: null, status: 'anonymous' }),
-}))
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      accessToken: null,
+      user: null,
+      status: 'loading',
+      setSession: (accessToken, user) =>
+        set({ accessToken, user, status: 'authenticated' }),
+      clearSession: () => set({ accessToken: null, user: null, status: 'anonymous' }),
+    }),
+    {
+      name: 'auth-session',
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({ accessToken: state.accessToken }),
+    },
+  ),
+)

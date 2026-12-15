@@ -32,12 +32,12 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 
 ## 3. Cấu trúc thư mục và ranh giới feature
 
-1. Đặt phần khởi tạo ở `src/main.tsx`, provider/layout/router ở `src/app/`, các tiện ích dùng chung ở `src/lib/`.
+1. Đặt phần khởi tạo ở `src/main.tsx`, provider/layout/router ở `src/app/`, các tiện ích dùng chung ở `src/shared/`.
 2. Nhóm màn hình, component, API, schema và hook theo feature khi ứng dụng lớn lên. Ví dụ: `src/features/users/` chứa `UsersPage.tsx`, `usersApi.ts`, `userSchema.ts`.
 3. Chỉ đưa mã vào `shared/` khi đã có ít nhất hai nơi dùng thật; tránh một thư mục “utils” quá lớn.
 4. Tách giao diện mẫu khỏi logic sản phẩm, xóa demo khi bắt đầu làm chức năng thật.
 
-**Đã có:** `src/app/`, `src/pages/`, `src/lib/`, `src/features/counter/`, `src/features/form-demo/`, `src/features/auth/`, `src/features/users/`. Counter và form demo chỉ là ví dụ học cách kết nối thư viện. Xem [cấu trúc thư mục](THIET-LAP-DU-AN.md#12-cấu-trúc-thư-mục-và-cách-mở-rộng).
+**Đã có:** `src/app/`, `src/pages/`, `src/shared/`, `src/features/counter/`, `src/features/form-demo/`, `src/features/auth/`, `src/features/users/`. Counter và form demo chỉ là ví dụ học cách kết nối thư viện. Xem [cấu trúc thư mục](THIET-LAP-DU-AN.md#12-cấu-trúc-thư-mục-và-cách-mở-rộng).
 
 ## 4. UI, CSS và theme
 

@@ -1,8 +1,8 @@
 import { Card } from 'antd'
 import { Link, Outlet } from 'react-router-dom'
-import { getDashboardPath } from './authRoutes'
-import { useAuthStore } from './authStore'
-import type { User } from './authTypes'
+import { getDashboardPath } from '../authRoutes'
+import { useAuthStore } from '../authStore'
+import type { User } from '../../../shared/types/user'
 
 type RequireRoleProps = {
   role: User['role']

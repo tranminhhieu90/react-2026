@@ -1,6 +1,6 @@
 import axios from 'axios'
 import type { InternalAxiosRequestConfig } from 'axios'
-import { api } from '../../lib/api'
+import { api } from '../../shared/api/client'
 import { useAuthStore } from './authStore'
 import { refreshAuthSession } from './authSession'
 

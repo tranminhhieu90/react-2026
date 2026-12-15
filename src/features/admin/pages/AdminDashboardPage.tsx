@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { Alert, Avatar, Button, Card, Skeleton, Tag } from 'antd'
 import { Link } from 'react-router-dom'
-import { getApiErrorMessage } from '../../lib/apiError'
-import { useAuthStore } from '../auth/authStore'
-import { usersApi } from '../users/usersApi'
+import { getApiErrorMessage } from '../../../shared/api/apiError'
+import { useAuthStore } from '../../auth/authStore'
+import { usersApi } from '../../users/usersApi'
 import './AdminDashboardPage.scss'
 
 export function AdminDashboardPage() {

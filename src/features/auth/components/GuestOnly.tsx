@@ -1,7 +1,7 @@
 import { Spin } from 'antd'
 import { Navigate, Outlet } from 'react-router-dom'
-import { getDashboardPath } from './authRoutes'
-import { useAuthStore } from './authStore'
+import { getDashboardPath } from '../authRoutes'
+import { useAuthStore } from '../authStore'
 
 export function GuestOnly() {
   const status = useAuthStore((state) => state.status)

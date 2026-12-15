@@ -1,5 +1,5 @@
 import { Button, Space } from 'antd'
-import { useCounterStore } from './counterStore'
+import { useCounterStore } from '../counterStore'
 
 export function CounterButtons() {
   const count = useCounterStore((state) => state.count)

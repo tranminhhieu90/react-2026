@@ -1,7 +1,7 @@
 import { Card } from 'antd'
 import { lazy, Suspense } from 'react'
 
-const ExampleForm = lazy(() => import('./ExampleForm'))
+const ExampleForm = lazy(() => import('../components/ExampleForm'))
 
 export function FormDemoRoute() {
   return (

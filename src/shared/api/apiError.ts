@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { ApiError } from './api'
+import type { ApiError } from './client'
 
 const errorMessages: Record<string, string> = {
   AUTH_INVALID_CREDENTIALS: 'Email hoặc mật khẩu không đúng.',

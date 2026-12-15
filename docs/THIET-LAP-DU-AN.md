@@ -95,7 +95,7 @@ import { ConfigProvider } from 'antd'
 </ConfigProvider>
 ```
 
-Đoạn JSX trên minh họa nội dung provider, không phải toàn bộ file. `src/main.tsx` render `<AppProviders><RouterProvider router={router} /></AppProviders>`. `colorPrimary` là màu chủ đạo cho các component Ant Design. Khi đổi màu chủ đạo, chỉnh token ở `src/app/AppProviders.tsx`; dùng Tailwind chủ yếu cho layout, spacing và các phần tự thiết kế. `src/pages/HomePage.tsx` minh họa `Card`, `Space`, `Typography` kết hợp utility class Tailwind.
+Đoạn JSX trên minh họa nội dung provider, không phải toàn bộ file. `src/main.tsx` render `<AppProviders><RouterProvider router={router} /></AppProviders>`. `colorPrimary` là màu chủ đạo cho các component Ant Design. Khi đổi màu chủ đạo, chỉnh token ở `src/app/AppProviders.tsx`; dùng Tailwind chủ yếu cho layout, spacing và các phần tự thiết kế. `src/pages/home/HomePage.tsx` minh họa `Card`, `Space`, `Typography` kết hợp utility class Tailwind.
 
 ## 6. Tạo state dùng chung với Zustand
 
@@ -128,7 +128,7 @@ const increment = useCounterStore((state) => state.increment)
 
 ## 7. Tạo Axios instance và biến môi trường
 
-`src/lib/api.ts` tạo một client dùng chung:
+`src/shared/api/client.ts` tạo một client dùng chung:
 
 ```ts
 import axios from 'axios'
@@ -158,7 +158,7 @@ Biến bắt đầu bằng `VITE_` được đóng gói vào mã chạy trên tr
 
 ## 8. Thêm điều hướng với React Router
 
-`src/app/router/router.tsx` tạo **một** `createBrowserRouter`, ghép route công khai, route cần đăng nhập, route theo vai trò và 404. `src/app/App.tsx` là layout chung, render trang con bằng `Outlet`. Form mẫu được tải bằng `lazy` và `Suspense` ở `src/features/form-demo/FormDemoRoute.tsx`.
+`src/app/router/router.tsx` tạo **một** `createBrowserRouter`, ghép route công khai, route cần đăng nhập, route theo vai trò và 404. `src/app/App.tsx` là layout chung, render trang con bằng `Outlet`. Form mẫu được tải bằng `lazy` và `Suspense` ở `src/features/form-demo/pages/FormDemoRoute.tsx`.
 
 ```tsx
 // src/app/App.tsx hiển thị route con trong layout
@@ -186,7 +186,7 @@ Route `/login`, `/register` nằm trong `publicRoutes.tsx` và qua `GuestOnly`. 
 
 ## 9. Thêm TanStack Query cho dữ liệu server
 
-`src/lib/queryClient.ts` tạo `QueryClient` với `staleTime` 60 giây và `retry` một lần cho query thất bại:
+`src/shared/queryClient.ts` tạo `QueryClient` với `staleTime` 60 giây và `retry` một lần cho query thất bại:
 
 ```ts
 import { QueryClient } from '@tanstack/react-query'
@@ -210,11 +210,11 @@ const usersQuery = useQuery({
 })
 ```
 
-Đoạn ví dụ trên chỉ minh họa cú pháp. `src/features/users/UsersPage.tsx` hiện dùng `useQuery` với API phân trang thật theo contract; cần backend tương ứng để chạy tích hợp. TanStack Query quản lý dữ liệu server; Zustand giữ state phía client như trạng thái giao diện và auth trong bộ nhớ.
+Đoạn ví dụ trên chỉ minh họa cú pháp. `src/features/users/pages/UsersPage.tsx` hiện dùng `useQuery` với API phân trang thật theo contract; cần backend tương ứng để chạy tích hợp. TanStack Query quản lý dữ liệu server; Zustand giữ state phía client như trạng thái giao diện và auth trong bộ nhớ.
 
 ## 10. Kết hợp React Hook Form, Zod và Ant Design
 
-`src/features/form-demo/ExampleForm.tsx` là ví dụ có hai trường họ tên và email. Zod khai báo quy tắc, `zodResolver` đưa lỗi vào React Hook Form, còn `Controller` nối các `Input` của Ant Design với state của form:
+`src/features/form-demo/components/ExampleForm.tsx` là ví dụ có hai trường họ tên và email. Zod khai báo quy tắc, `zodResolver` đưa lỗi vào React Hook Form, còn `Controller` nối các `Input` của Ant Design với state của form:
 
 ```tsx
 const exampleFormSchema = z.object({
@@ -258,15 +258,18 @@ react-2026/
 │   │       ├── router.tsx       # Router gốc và trang 404
 │   │       ├── publicRoutes.tsx # Route công khai
 │   │       └── privateRoutes.tsx # Route admin
-│   ├── pages/                   # HomePage và NotFoundPage
+│   ├── pages/                   # Home và NotFound
 │   ├── features/
-│   │   ├── auth/                # Phiên, form và guard auth
+│   │   ├── auth/                # Pages, guards, API, store và schema auth
+│   │   ├── admin/               # Layout và trang tổng quan admin
+│   │   ├── dashboard/           # Dashboard người dùng
+│   │   ├── users/               # Page, form, API, schema và types users
 │   │   ├── counter/             # UI và Zustand store mẫu
-│   │   ├── form-demo/           # Form RHF/Zod và route lazy
-│   │   └── users/               # Bảng, form và API users
-│   ├── lib/
-│   │   ├── api.ts               # Axios instance dùng chung
-│   │   ├── apiError.ts          # Thông báo lỗi API
+│   │   └── form-demo/           # Form RHF/Zod và route lazy
+│   ├── shared/
+│   │   ├── api/                  # Axios client và xử lý lỗi API
+│   │   ├── types/                # Kiểu dữ liệu dùng nhiều feature
+│   │   ├── validation/           # Quy tắc validation dùng chung
 │   │   └── queryClient.ts       # Cấu hình dữ liệu server
 │   ├── styles/
 │   │   ├── global.scss          # Style toàn ứng dụng
@@ -277,21 +280,23 @@ react-2026/
 └── vite.config.ts
 ```
 
-`src/app/` chứa khởi tạo, layout và router; `src/pages/` ghép giao diện cấp trang; `src/features/<ten>/` chứa logic và UI theo nghiệp vụ; `src/lib/` chứa hạ tầng dùng chung, **không** chứa endpoint riêng của từng feature. Luồng phụ thuộc nên đi từ `app`/`pages` đến `features`, rồi từ `features` đến `lib`, không import ngược từ feature lên page/app. `src/assets/` và `public/` vẫn còn asset mẫu của Vite; thay khi có nhận diện sản phẩm.
+`src/app/` chứa khởi tạo, layout và router; `src/pages/` ghép giao diện cấp trang; `src/features/<ten>/` chứa logic và UI theo nghiệp vụ; `src/shared/` chứa hạ tầng, kiểu và validation dùng chung, **không** chứa endpoint riêng của từng feature. Luồng phụ thuộc nên đi từ `app`/`pages` đến `features`, rồi từ `features` đến `shared`, không import ngược từ feature lên page/app. `src/assets/` và `public/` vẫn còn asset mẫu của Vite; thay khi có nhận diện sản phẩm.
 
 Tính năng `users` hiện có:
 
 ```text
 src/features/users/
-├── UsersPage.tsx   # Bảng và TanStack Query/mutation
-├── usersApi.ts     # Hàm gọi /users bằng src/lib/api.ts
-└── UserForm.tsx    # React Hook Form + schema ở features/auth/
+├── pages/UsersPage.tsx       # Bảng và TanStack Query/mutation
+├── components/UserForm.tsx   # Form thêm và sửa user
+├── usersApi.ts               # Hàm gọi /users
+├── usersSchemas.ts           # Schema của form user
+└── usersTypes.ts             # Kiểu request và query
 ```
 
-1. Đặt API, kiểu dữ liệu, hook và form cạnh nhau theo tính năng; giữ dữ liệu server trong TanStack Query, state UI dùng chung trong Zustand.
+1. Đặt API, kiểu dữ liệu, hook và form trong feature tương ứng; giữ dữ liệu server trong TanStack Query, state UI dùng chung trong Zustand.
 2. Thêm route vào `publicRoutes.tsx` nếu công khai, hoặc vào `privateRoutes.tsx` nếu cần guard; quyền thật vẫn phải được backend kiểm tra.
 3. Đặt SCSS riêng cạnh component, scope selector để không ảnh hưởng Ant Design. Đặt test cạnh mã được kiểm tra khi bắt đầu có test suite.
-4. Chỉ tách `components/`, `hooks/`, `layouts/`, `shared/` hay alias import khi thực sự có nhiều mã dùng chung hoặc đường dẫn khó đọc; nếu dùng alias, cấu hình đồng thời TypeScript và Vite.
+4. Dùng `pages/` và `components/` trong feature có nhiều file giao diện; chỉ thêm `hooks/`, `layouts/` hay alias import khi thực sự cần; nếu dùng alias, cấu hình đồng thời TypeScript và Vite.
 
 ## 13. Thư viện và thư mục chỉ thêm khi có nhu cầu
 

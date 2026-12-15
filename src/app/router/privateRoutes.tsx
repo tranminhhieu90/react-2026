@@ -1,11 +1,11 @@
 import type { RouteObject } from 'react-router-dom'
-import { AdminDashboardPage } from '../../features/admin/AdminDashboardPage'
+import { AdminDashboardPage } from '../../features/admin/pages/AdminDashboardPage'
 import { AdminLayout } from '../../features/admin/AdminLayout'
-import { RequireAuth } from '../../features/auth/RequireAuth'
-import { RequireRole } from '../../features/auth/RequireRole'
-import { FormDemoRoute } from '../../features/form-demo/FormDemoRoute'
-import { UserDashboardPage } from '../../features/user/UserDashboardPage'
-import { UsersPage } from '../../features/users/UsersPage'
+import { RequireAuth } from '../../features/auth/components/RequireAuth'
+import { RequireRole } from '../../features/auth/components/RequireRole'
+import { FormDemoRoute } from '../../features/form-demo/pages/FormDemoRoute'
+import { UserDashboardPage } from '../../features/dashboard/pages/UserDashboardPage'
+import { UsersPage } from '../../features/users/pages/UsersPage'
 
 export const privateRoutes: RouteObject[] = [
   {

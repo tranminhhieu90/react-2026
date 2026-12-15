@@ -1,6 +1,6 @@
-import { authHttp } from '../../lib/api'
-import type { ApiResponse } from '../../lib/api'
-import { queryClient } from '../../lib/queryClient'
+import { authHttp } from '../../shared/api/client'
+import type { ApiResponse } from '../../shared/api/client'
+import { queryClient } from '../../shared/queryClient'
 import { useAuthStore } from './authStore'
 import type { AuthData } from './authTypes'
 

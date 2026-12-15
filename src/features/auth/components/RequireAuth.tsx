@@ -1,6 +1,6 @@
 import { Spin } from 'antd'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
-import { useAuthStore } from './authStore'
+import { useAuthStore } from '../authStore'
 
 export function RequireAuth() {
   const status = useAuthStore((state) => state.status)

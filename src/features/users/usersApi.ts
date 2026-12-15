@@ -1,10 +1,7 @@
-import { api } from '../../lib/api'
-import type { ApiResponse } from '../../lib/api'
-import type { User } from '../auth/authTypes'
-
-export type UsersQuery = { page: number; limit: number; name: string }
-export type CreateUserInput = { userName: string; email: string; password: string }
-export type UpdateUserInput = { userName: string; email: string }
+import { api } from '../../shared/api/client'
+import type { ApiResponse } from '../../shared/api/client'
+import type { User } from '../../shared/types/user'
+import type { UsersQuery, CreateUserInput, UpdateUserInput } from './usersTypes'
 
 export const usersApi = {
   list: async (query: UsersQuery) =>

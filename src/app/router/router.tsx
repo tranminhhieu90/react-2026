@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router-dom'
 import App from '../App'
-import { NotFoundPage } from '../../pages/NotFoundPage'
+import { NotFoundPage } from '../../pages/not-found/NotFoundPage'
 import { publicRoutes } from './publicRoutes'
 import { privateRoutes } from './privateRoutes'
 

@@ -3,11 +3,11 @@ import { Alert, Button, Form, Input } from 'antd'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
-import { getApiErrorMessage } from '../../lib/apiError'
-import { authApi } from './authApi'
-import { AuthLayout } from './AuthLayout'
-import { registerSchema } from './authSchemas'
-import type { RegisterValues } from './authSchemas'
+import { getApiErrorMessage } from '../../../shared/api/apiError'
+import { authApi } from '../authApi'
+import { AuthLayout } from '../components/AuthLayout'
+import { registerSchema } from '../authSchemas'
+import type { RegisterValues } from '../authSchemas'
 
 export function RegisterPage() {
   const navigate = useNavigate()

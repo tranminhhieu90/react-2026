@@ -1,10 +1,10 @@
 import { Avatar, Button, Card } from "antd";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { authApi } from "../auth/authApi";
-import { clearAuthSession } from "../auth/authSession";
-import { useAuthStore } from "../auth/authStore";
-import { CounterButtons } from "../counter/CounterButtons";
+import { authApi } from "../../auth/authApi";
+import { clearAuthSession } from "../../auth/authSession";
+import { useAuthStore } from "../../auth/authStore";
+import { CounterButtons } from "../../counter/components/CounterButtons";
 import "./UserDashboardPage.scss";
 
 export function UserDashboardPage() {

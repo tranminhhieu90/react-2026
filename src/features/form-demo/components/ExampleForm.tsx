@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { z } from 'zod'
-import { getDashboardPath } from '../auth/authRoutes'
-import { useAuthStore } from '../auth/authStore'
+import { getDashboardPath } from '../../auth/authRoutes'
+import { useAuthStore } from '../../auth/authStore'
 
 const exampleFormSchema = z.object({
   name: z.string().min(2, 'Tên cần ít nhất 2 ký tự'),

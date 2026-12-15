@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import { getDashboardPath } from '../features/auth/authRoutes'
-import { useAuthStore } from '../features/auth/authStore'
+import { getDashboardPath } from '../../features/auth/authRoutes'
+import { useAuthStore } from '../../features/auth/authStore'
 import './HomePage.scss'
 
 export function HomePage() {
