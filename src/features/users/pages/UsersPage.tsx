@@ -1,14 +1,15 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Alert, Button, Card, Input, Popconfirm, Space, Table } from 'antd'
 import type { TableProps } from 'antd'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
-import { getApiErrorMessage } from '../../../shared/api/apiError'
+import { getApiErrorMessage } from '../../../shared/api/api-error'
 import { useAuthStore } from '../../auth/authStore'
 import type { User } from '../../../shared/types/user'
 import { UserForm } from '../components/UserForm'
-import { usersApi } from '../usersApi'
+import { usersApi } from '../api/users.api'
+import { useUsers, usersKeys } from '../hooks/use-users'
 import './UsersPage.scss'
 
 export function UsersPage() {
@@ -24,18 +25,14 @@ export function UsersPage() {
   const limit = 20
   const name = searchParams.get('name') ?? ''
 
-  const usersQuery = useQuery({
-    queryKey: ['users', { page, limit, name }],
-    queryFn: () => usersApi.list({ page, limit, name }),
-    retry: false,
-  })
+  const usersQuery = useUsers({ page, limit, name })
   const removeUser = useMutation({
     mutationFn: usersApi.remove,
     onSuccess: () => {
       if (usersQuery.data?.data.length === 1 && page > 1) {
         setSearchParams({ page: String(page - 1), ...(name ? { name } : {}) })
       }
-      void queryClient.invalidateQueries({ queryKey: ['users'] })
+      void queryClient.invalidateQueries({ queryKey: usersKeys.all })
     },
   })
 
@@ -100,7 +97,7 @@ export function UsersPage() {
         />
       </Card>
 
-      {formOpen && <UserForm open={formOpen} user={editingUser} onClose={() => setFormOpen(false)} onSaved={() => void queryClient.invalidateQueries({ queryKey: ['users'] })} />}
+      {formOpen && <UserForm open={formOpen} user={editingUser} onClose={() => setFormOpen(false)} onSaved={() => void queryClient.invalidateQueries({ queryKey: usersKeys.all })} />}
     </div>
   )
 }

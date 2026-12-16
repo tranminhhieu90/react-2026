@@ -144,14 +144,15 @@ const increment = useCounterStore((state) => state.increment)
 
 ## 7. Tạo Axios instance và biến môi trường
 
-`src/shared/api/client.ts` tạo một client dùng chung:
+`src/shared/api/http-client.ts` tạo Axios client cho request được bảo vệ và một client riêng cho auth/refresh:
 
 ```ts
 import axios from 'axios'
 
-export const api = axios.create({
+export const http = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   timeout: 10_000,
+  withCredentials: true,
 })
 ```
 
@@ -168,7 +169,9 @@ cp .env.example .env.local
 npm run dev
 ```
 
-`src/features/auth/authApi.ts` và `src/features/users/usersApi.ts` chứa các request theo tính năng. `vite.config.ts` proxy `/api` tới backend cổng 3001 và bỏ tiền tố `/api`; `src/features/auth/setupAuthInterceptors.ts` gắn access token trong bộ nhớ và làm mới phiên khi request được bảo vệ trả 401. Backend cần triển khai đúng [contract auth/users](features/AUTH-ADMIN-USERS.md) để các request hoạt động.
+`src/features/auth/authApi.ts` chứa các request phiên đăng nhập. `src/features/users/api/users.api.ts` kế thừa `BaseApi` cho CRUD của user. `vite.config.ts` proxy `/api` tới backend cổng 3001 và bỏ tiền tố `/api`; `src/features/auth/setupAuthInterceptors.ts` gắn access token trong bộ nhớ và làm mới phiên khi request được bảo vệ trả 401. Backend cần triển khai đúng [contract auth/users](features/AUTH-ADMIN-USERS.md) để các request hoạt động.
+
+`src/shared/api/base-api.ts` dùng `http` và kiểu response ở `src/shared/api/types.ts`. `getList()` trả cả `data` và `meta` để phân trang; `getById()`, `create()` và `update()` trả phần `data`. `update()` dùng PATCH theo contract backend, còn `remove()` hoàn tất khi DELETE thành công. Kiểu ID mặc định là `number` nhưng có thể đổi thành `string` khi feature cần. `src/features/users/hooks/use-users.ts` giữ `queryKey` và `useQuery` của danh sách; các mutation có thể gọi phương thức của `usersApi` rồi invalidate key `users`. Interceptor auth vẫn ở `src/features/auth/setupAuthInterceptors.ts` để `shared/api` không phụ thuộc ngược vào feature.
 
 Biến bắt đầu bằng `VITE_` được đóng gói vào mã chạy trên trình duyệt. Không đặt API key bí mật, mật khẩu hoặc private token trong `.env.local` phía frontend.
 
@@ -284,7 +287,7 @@ react-2026/
 │   │   └── form-demo/           # Form RHF/Zod và route lazy
 │   ├── i18n/                   # Cấu hình và bản dịch vi/en
 │   ├── shared/
-│   │   ├── api/                  # Axios client và xử lý lỗi API
+│   │   ├── api/                  # HTTP client, BaseApi, types và lỗi API
 │   │   ├── types/                # Kiểu dữ liệu dùng nhiều feature
 │   │   ├── validation/           # Quy tắc validation dùng chung
 │   │   └── queryClient.ts       # Cấu hình dữ liệu server
@@ -305,7 +308,8 @@ Tính năng `users` hiện có:
 src/features/users/
 ├── pages/UsersPage.tsx       # Bảng và TanStack Query/mutation
 ├── components/UserForm.tsx   # Form thêm và sửa user
-├── usersApi.ts               # Hàm gọi /users
+├── api/users.api.ts          # Kế thừa BaseApi cho /users
+├── hooks/use-users.ts        # Query key và useQuery của danh sách
 ├── usersSchemas.ts           # Schema của form user
 └── usersTypes.ts             # Kiểu request và query
 ```

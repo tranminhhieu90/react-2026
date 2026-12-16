@@ -139,5 +139,13 @@
   "nav.main": "Main navigation",
   "form.namePlaceholder": "Jane Doe",
   "users.title": "Users",
-  "auth.emailPlaceholder": "you@example.com"
+  "auth.emailPlaceholder": "you@example.com",
+  "topics.eyebrow": "LESSONS",
+  "topics.title": "Lesson topics",
+  "topics.intro": "Browse the available lesson topics.",
+  "topics.list": "Topic list",
+  "topics.listDescription": "Topics returned by the lessons API.",
+  "topics.name": "Topic",
+  "topics.description": "Description",
+  "topics.empty": "No lesson topics yet"
 }

@@ -1,6 +1,6 @@
 import axios from 'axios'
 import i18n from '../../i18n'
-import type { ApiError } from './client'
+import type { ApiError } from './types'
 
 const errorKeys: Record<string, string> = {
   AUTH_INVALID_CREDENTIALS: 'error.invalidCredentials',

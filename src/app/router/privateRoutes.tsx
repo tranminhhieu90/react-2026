@@ -5,6 +5,7 @@ import { RequireAuth } from '../../features/auth/components/RequireAuth'
 import { RequireRole } from '../../features/auth/components/RequireRole'
 import { FormDemoRoute } from '../../features/form-demo/pages/FormDemoRoute'
 import { UserDashboardPage } from '../../features/dashboard/pages/UserDashboardPage'
+import { TopicsPage } from '../../features/lessons/pages/TopicsPage'
 import { UsersPage } from '../../features/users/pages/UsersPage'
 
 export const privateRoutes: RouteObject[] = [
@@ -24,6 +25,7 @@ export const privateRoutes: RouteObject[] = [
             children: [
               { path: 'admin', element: <AdminDashboardPage /> },
               { path: 'admin/users', element: <UsersPage /> },
+              { path: 'admin/lessons/topics', element: <TopicsPage /> },
             ],
           },
         ],

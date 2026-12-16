@@ -139,5 +139,13 @@
   "nav.main": "Điều hướng chính",
   "form.namePlaceholder": "Nguyễn Văn A",
   "users.title": "Người dùng",
-  "auth.emailPlaceholder": "ban@example.com"
+  "auth.emailPlaceholder": "ban@example.com",
+  "topics.eyebrow": "BÀI HỌC",
+  "topics.title": "Chủ đề bài học",
+  "topics.intro": "Xem các chủ đề bài học hiện có.",
+  "topics.list": "Danh sách chủ đề",
+  "topics.listDescription": "Dữ liệu chủ đề từ API bài học.",
+  "topics.name": "Chủ đề",
+  "topics.description": "Mô tả",
+  "topics.empty": "Chưa có chủ đề bài học"
 }

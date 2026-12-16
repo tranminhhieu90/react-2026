@@ -13,7 +13,7 @@ Frontend ở repo `react-2026`, backend ở repo `nestjs-2026` cùng cấp. Trì
 ## 2. Dùng API và mở lại trang
 
 - `src/features/auth/setupAuthInterceptors.ts` lấy access token từ store và gắn `Authorization: Bearer <accessToken>` vào request của Axios `api`.
-- Khi tải lại trang, token được khôi phục từ `localStorage`, nhưng trạng thái vẫn là `loading` vì token đó có thể đã hết hạn. `src/features/auth/AuthProvider.tsx` gọi `refreshAuthSession()` → `POST /api/auth/refresh` (không có body; cookie được gửi nhờ `withCredentials: true` trong `src/shared/api/client.ts`).
+- Khi tải lại trang, token được khôi phục từ `localStorage`, nhưng trạng thái vẫn là `loading` vì token đó có thể đã hết hạn. `src/features/auth/AuthProvider.tsx` gọi `refreshAuthSession()` → `POST /api/auth/refresh` (không có body; cookie được gửi nhờ `withCredentials: true` trong `src/shared/api/http-client.ts`).
 - Backend đọc và xác thực cookie tại `src/modules/auth/jwt-refresh.strategy.ts` và `src/modules/auth/refresh-cookie.ts`; `auth.service.ts` đối chiếu token với hash trong DB, tạo cặp token mới và cập nhật hash. Controller đặt cookie mới và trả `data: { accessToken, expiresInSeconds, user }`. Frontend cập nhật store và `localStorage`.
 - Trong lúc chờ, `RequireAuth.tsx` và `GuestOnly.tsx` hiện màn chờ. Sau đó `RequireAuth.tsx` cho vào trang hoặc chuyển `/login`. `RequireRole.tsx` hiện trang “Không có quyền truy cập” nếu đã đăng nhập nhưng sai role. Theo `src/app/router/privateRoutes.tsx`, `/form-demo` dành cho cả admin và user.
 

@@ -1,20 +1,15 @@
-import { useQuery } from '@tanstack/react-query'
 import { Alert, Avatar, Button, Card, Skeleton, Tag } from 'antd'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { getApiErrorMessage } from '../../../shared/api/apiError'
+import { getApiErrorMessage } from '../../../shared/api/api-error'
 import { useAuthStore } from '../../auth/authStore'
-import { usersApi } from '../../users/usersApi'
+import { useUsers } from '../../users/hooks/use-users'
 import './AdminDashboardPage.scss'
 
 export function AdminDashboardPage() {
   const { t } = useTranslation()
   const admin = useAuthStore((state) => state.user)
-  const usersQuery = useQuery({
-    queryKey: ['users', { page: 1, limit: 5, name: '' }],
-    queryFn: () => usersApi.list({ page: 1, limit: 5, name: '' }),
-    retry: false,
-  })
+  const usersQuery = useUsers({ page: 1, limit: 5, name: '' })
 
   return (
     <div className="admin-dashboard">

@@ -1,6 +1,6 @@
 import i18n from '../../i18n'
-import { authHttp } from '../../shared/api/client'
-import type { ApiResponse } from '../../shared/api/client'
+import { authHttp } from '../../shared/api/http-client'
+import type { ApiResponse } from '../../shared/api/types'
 import { queryClient } from '../../shared/queryClient'
 import { useAuthStore } from './authStore'
 import type { AuthData } from './authTypes'

@@ -7,8 +7,8 @@ import { Controller, useForm } from 'react-hook-form'
 import { getCreateUserSchema, getUpdateUserFormSchema } from '../usersSchemas'
 import type { CreateUserValues } from '../usersSchemas'
 import type { User } from '../../../shared/types/user'
-import { getApiErrorMessage } from '../../../shared/api/apiError'
-import { usersApi } from '../usersApi'
+import { getApiErrorMessage } from '../../../shared/api/api-error'
+import { usersApi } from '../api/users.api'
 import './UserForm.scss'
 
 type UserFormProps = {

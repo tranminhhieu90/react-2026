@@ -33,7 +33,7 @@ Tài liệu này giúp xác định **cần quyết định gì, cấu hình ở
 ## 3. Cấu trúc thư mục và ranh giới feature
 
 1. Đặt phần khởi tạo ở `src/main.tsx`, provider/layout/router ở `src/app/`, các tiện ích dùng chung ở `src/shared/`.
-2. Nhóm màn hình, component, API, schema và hook theo feature khi ứng dụng lớn lên. Ví dụ: `src/features/users/` chứa `UsersPage.tsx`, `usersApi.ts`, `userSchema.ts`.
+2. Nhóm màn hình, component, API, schema và hook theo feature khi ứng dụng lớn lên. Ví dụ: `src/features/users/` chứa `pages/UsersPage.tsx`, `api/users.api.ts`, `hooks/use-users.ts`, `usersSchemas.ts`.
 3. Chỉ đưa mã vào `shared/` khi đã có ít nhất hai nơi dùng thật; tránh một thư mục “utils” quá lớn.
 4. Tách giao diện mẫu khỏi logic sản phẩm, xóa demo khi bắt đầu làm chức năng thật.
 

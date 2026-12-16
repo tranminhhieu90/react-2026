@@ -1,5 +1,5 @@
 import { Avatar, Button, Drawer } from 'antd'
-import { ChevronRight, LayoutDashboard, LogOut, Menu, Users } from 'lucide-react'
+import { BookOpen, ChevronRight, LayoutDashboard, LogOut, Menu, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LanguageSelect } from '../../shared/components/LanguageSelect'
@@ -33,6 +33,9 @@ function Sidebar({ onNavigate, onLogout, loggingOut, userName, email }: SidebarP
         <NavLink to="/admin/users" onClick={onNavigate} className={({ isActive }) => isActive ? 'admin-shell__nav-item is-active' : 'admin-shell__nav-item'}>
           <Users size={18} strokeWidth={1.8} aria-hidden="true" /><span>{t('user')}</span>
         </NavLink>
+        <NavLink to="/admin/lessons/topics" onClick={onNavigate} className={({ isActive }) => isActive ? 'admin-shell__nav-item is-active' : 'admin-shell__nav-item'}>
+          <BookOpen size={18} strokeWidth={1.8} aria-hidden="true" /><span>{t('topics.title')}</span>
+        </NavLink>
       </nav>
       <div className="admin-shell__sidebar-bottom">
         <div className="admin-shell__sidebar-profile">
@@ -54,7 +57,11 @@ export function AdminLayout() {
   const user = useAuthStore((state) => state.user)
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const pageName = pathname === '/admin' ? t('admin.overview') : t('users.title')
+  const pageName = pathname === '/admin'
+    ? t('admin.overview')
+    : pathname.startsWith('/admin/lessons/topics')
+      ? t('topics.title')
+      : t('users.title')
 
   async function logout() {
     setLoggingOut(true)

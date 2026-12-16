@@ -1,5 +1,5 @@
-import { api, authHttp } from '../../shared/api/client'
-import type { ApiResponse } from '../../shared/api/client'
+import { http, authHttp } from '../../shared/api/http-client'
+import type { ApiResponse } from '../../shared/api/types'
 import type { AuthData } from './authTypes'
 import type { User } from '../../shared/types/user'
 
@@ -20,5 +20,5 @@ export const authApi = {
   login: async (input: LoginInput) =>
     (await authHttp.post<ApiResponse<AuthData>>('/auth/login', input)).data.data,
   logout: async () => authHttp.post('/auth/logout'),
-  me: async () => (await api.get<ApiResponse<User>>('/auth/me')).data.data,
+  me: async () => (await http.get<ApiResponse<User>>('/auth/me')).data.data,
 }
