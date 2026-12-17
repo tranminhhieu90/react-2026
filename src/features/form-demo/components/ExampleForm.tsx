@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Button, Card, Form, Input, Typography } from 'antd'
+import { Button, Card, Typography } from 'antd'
 import { useEffect, useRef, useState } from 'react'
-import { Controller, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
 import { z } from 'zod'
 import { useTranslation } from 'react-i18next'
+import { FormInput } from '../../../components/form'
 import { getDashboardPath } from '../../auth/authRoutes'
 import { useAuthStore } from '../../auth/authStore'
 
@@ -50,30 +51,8 @@ export default function ExampleForm() {
         {t('form.description')}
       </Typography.Paragraph>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <Form.Item
-          label={t('form.name')}
-          layout="vertical"
-          validateStatus={errors.name ? 'error' : undefined}
-          help={errors.name?.message}
-        >
-          <Controller
-            name="name"
-            control={control}
-            render={({ field }) => <Input {...field} placeholder={t('form.namePlaceholder')} />}
-          />
-        </Form.Item>
-        <Form.Item
-          label="Email"
-          layout="vertical"
-          validateStatus={errors.email ? 'error' : undefined}
-          help={errors.email?.message}
-        >
-          <Controller
-            name="email"
-            control={control}
-            render={({ field }) => <Input {...field} placeholder={t('auth.emailPlaceholder')} />}
-          />
-        </Form.Item>
+        <FormInput name="name" control={control} label={t('form.name')} placeholder={t('form.namePlaceholder')} />
+        <FormInput name="email" control={control} label="Email" placeholder={t('auth.emailPlaceholder')} />
         <Button type="primary" htmlType="submit" loading={isSubmitting}>
           {t('form.check')}
         </Button>

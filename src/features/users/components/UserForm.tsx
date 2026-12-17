@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
-import { Alert, Form, Input, Modal } from 'antd'
+import { Alert, Modal } from 'antd'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Controller, useForm } from 'react-hook-form'
+import { useForm } from 'react-hook-form'
+import { FormInput, FormPassword } from '../../../components/form'
 import { getCreateUserSchema, getUpdateUserFormSchema } from '../usersSchemas'
 import type { CreateUserValues } from '../usersSchemas'
 import type { User } from '../../../shared/types/user'
@@ -58,16 +59,10 @@ export function UserForm({ open, user, onClose, onSaved }: UserFormProps) {
       {serverError !== null && <Alert type="error" showIcon message={getApiErrorMessage(serverError)} className="mb-4" />}
       <form onSubmit={onSubmit} noValidate>
         <div className="users-form-modal__grid">
-          <Form.Item label={t('username')} htmlFor="user-form-username" layout="vertical" validateStatus={errors.userName ? 'error' : undefined} help={errors.userName?.message}>
-            <Controller name="userName" control={control} render={({ field }) => <Input {...field} id="user-form-username" size="large" autoComplete="username" placeholder={t('users.enterName')} />} />
-          </Form.Item>
-          <Form.Item label={t('email')} htmlFor="user-form-email" layout="vertical" validateStatus={errors.email ? 'error' : undefined} help={errors.email?.message}>
-            <Controller name="email" control={control} render={({ field }) => <Input {...field} id="user-form-email" type="email" size="large" autoComplete="email" placeholder={t('auth.emailPlaceholder')} />} />
-          </Form.Item>
+          <FormInput name="userName" control={control} label={t('username')} id="user-form-username" size="large" autoComplete="username" placeholder={t('users.enterName')} />
+          <FormInput name="email" control={control} label={t('email')} id="user-form-email" type="email" size="large" autoComplete="email" placeholder={t('auth.emailPlaceholder')} />
         </div>
-        {!user && <Form.Item label={t('password')} htmlFor="user-form-password" layout="vertical" validateStatus={errors.password ? 'error' : undefined} help={errors.password?.message}>
-          <Controller name="password" control={control} render={({ field }) => <Input.Password {...field} id="user-form-password" size="large" autoComplete="new-password" placeholder={t('auth.enterPassword')} />} />
-        </Form.Item>}
+        {!user && <FormPassword name="password" control={control} label={t('password')} id="user-form-password" size="large" autoComplete="new-password" placeholder={t('auth.enterPassword')} />}
       </form>
     </Modal>
   )
